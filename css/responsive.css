@@ -1,0 +1,498 @@
+/* Tablet */
+@media (max-width: 1024px) {
+  :root {
+    --container-padding: 1.25rem;
+    --space-5xl: 5rem;
+  }
+
+  .header__actions {
+    gap: var(--space-sm);
+  }
+
+  .header__cta {
+    display: none;
+  }
+
+  .logo {
+    max-width: min(8.5rem, 34vw);
+  }
+
+  .logo__text {
+    font-size: clamp(0.65rem, 1.5vw, 0.75rem);
+  }
+
+  .logo__mark .logo__img {
+    width: clamp(36px, 4.5vw, 42px);
+  }
+
+  .header.is-scrolled .logo__mark .logo__img {
+    width: clamp(34px, 4.25vw, 40px);
+  }
+
+  .logo__mark .logo__img--footer {
+    width: clamp(38px, 4.5vw, 46px);
+  }
+
+  .about__layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-3xl);
+  }
+
+  .about__title {
+    max-width: none;
+  }
+
+  .features__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .nature__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pricing__grid {
+    grid-template-columns: 1fr;
+    max-width: min(100%, 36rem);
+  }
+
+  .gallery__categories {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .gallery__album-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+
+  .agencies__inner {
+    grid-template-columns: 1fr;
+    padding: var(--space-2xl);
+  }
+
+  .agencies__stats {
+    flex-direction: row;
+  }
+
+  .agencies__stat {
+    flex: 1;
+    padding: var(--space-lg);
+  }
+
+  .contact__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booking__layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-2xl);
+  }
+
+  .booking__bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .booking__tour-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .booking__tour-thumb {
+    max-width: 100%;
+  }
+
+  .booking__follow {
+    padding: var(--space-lg);
+  }
+
+  .booking__actions {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xl);
+  }
+}
+
+/* Mobile Navigation — hamburger menu for tablets & phones */
+@media (max-width: 1100px) {
+  :root {
+    --header-height: 64px;
+  }
+
+  .header__inner {
+    height: 64px;
+    min-height: 64px;
+    max-height: 64px;
+    padding-block: 0;
+  }
+
+  .header__actions {
+    margin-left: auto;
+    margin-right: var(--space-sm);
+    order: 2;
+  }
+
+  .logo {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    flex-shrink: 1;
+    min-width: 0;
+    max-width: calc(100% - 7.5rem);
+    order: 1;
+    gap: 0.35rem;
+  }
+
+  .logo__text {
+    line-height: 1.1;
+  }
+
+  .nav-toggle {
+    display: flex;
+    order: 3;
+    flex-shrink: 0;
+  }
+
+  .header.is-nav-open {
+    z-index: 1002;
+  }
+
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    height: 100%;
+    max-height: none;
+    background: var(--color-bg);
+    padding:
+      calc(4.25rem + env(safe-area-inset-top, 0px))
+      var(--space-2xl)
+      calc(var(--space-2xl) + env(safe-area-inset-bottom, 0px));
+    transform: translate3d(100%, 0, 0);
+    -webkit-transform: translate3d(100%, 0, 0);
+    transition: transform var(--transition-base), visibility var(--transition-base);
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    visibility: hidden;
+    pointer-events: none;
+    contain: layout style paint;
+  }
+
+  .nav.is-open {
+    transform: translate3d(0, 0, 0);
+    -webkit-transform: translate3d(0, 0, 0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+  }
+
+  .nav__list li {
+    width: 100%;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .nav__list li:last-child {
+    border-bottom: none;
+  }
+
+  .nav__link {
+    display: block;
+    width: 100%;
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    color: var(--color-text) !important;
+    text-shadow: none !important;
+    padding: var(--space-md) 0;
+  }
+
+  .nav__link::after {
+    display: none;
+  }
+
+  .nav__link.active {
+    color: var(--color-accent) !important;
+  }
+
+  .header:not(.is-scrolled) ~ .nav .nav__link,
+  .header:not(.is-scrolled) ~ .nav .nav__link:hover,
+  .header:not(.is-scrolled) ~ .nav .nav__link.active {
+    text-shadow: none;
+  }
+
+  html.nav-open,
+  body.nav-open {
+    overflow: hidden;
+    touch-action: none;
+    height: 100%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  :root {
+    --space-5xl: 4rem;
+    --header-height: 64px;
+  }
+
+  html.nav-open,
+  body.nav-open {
+    overflow: hidden;
+    touch-action: none;
+    height: 100%;
+  }
+
+  .hero {
+    align-items: flex-start;
+  }
+
+  .hero__inner {
+    padding-block: var(--space-xl);
+  }
+
+  .logo {
+    max-width: calc(100% - 7.5rem);
+    gap: 0.125rem;
+  }
+
+  .logo__mark {
+    min-height: 36px;
+  }
+
+  .logo__text {
+    font-size: clamp(0.58rem, 2.9vw, 0.68rem);
+  }
+
+  .logo__sub {
+    letter-spacing: 0.08em;
+  }
+
+  .logo__mark .logo__img {
+    width: clamp(36px, 9vw, 42px);
+  }
+
+  .header.is-scrolled .logo__mark .logo__img {
+    width: clamp(34px, 8.5vw, 40px);
+  }
+
+  .logo__mark .logo__img--footer {
+    width: clamp(36px, 8vw, 44px);
+  }
+
+  .nav__link {
+    font-size: var(--fs-md);
+    padding: 0.875rem 0;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+
+  .about__highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .about__copy {
+    padding-left: var(--space-md);
+  }
+
+  .about__nearby-decor {
+    width: 8rem;
+    opacity: 0.65;
+  }
+
+  .about__nearby-title {
+    font-size: clamp(var(--fs-xl), 6vw, var(--fs-2xl));
+  }
+
+  .features__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .features__offer {
+    flex-direction: column;
+    text-align: center;
+    padding: var(--space-lg);
+  }
+
+  .nature__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery__categories {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery__album-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .booking__form .booking__field--desktop-only {
+    display: none;
+  }
+
+  .agencies__stats {
+    flex-direction: column;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    gap: var(--space-md);
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --header-height: 64px;
+  }
+
+  .logo__mark .logo__img {
+    width: 36px;
+  }
+
+  .logo__text {
+    font-size: 0.6rem;
+  }
+
+  .nav {
+    padding-inline: var(--container-padding);
+  }
+
+  .features__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery__categories {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery__album-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__scroll {
+    display: none;
+  }
+
+  .pricing-card__rate-row {
+    flex-wrap: wrap;
+  }
+
+  .pricing-card__discount-badge {
+    width: 4.75rem;
+    height: 4.75rem;
+  }
+
+  .pricing-card__discount-badge-amount {
+    font-size: var(--fs-lg);
+  }
+
+  .booking__social {
+    justify-content: center;
+  }
+
+  .booking {
+    padding-block: var(--space-4xl);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.is-theme-transitioning,
+  html.is-theme-transitioning *,
+  html.is-theme-transitioning *::before,
+  html.is-theme-transitioning *::after {
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-animate] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero__scroll {
+    animation: none;
+  }
+
+  .nav {
+    transition: none;
+  }
+}
+
+/* ─── Pricing Engine + iCal Manager — Tablet ─── */
+@media (max-width: 1024px) {
+  .pricing__tier-header,
+  .pricing__tier-row {
+    grid-template-columns: 1.2fr repeat(3, 1fr);
+  }
+  .pricing__tier-header span:last-child,
+  .pricing__tier-row span:last-child { display: none; }
+
+  .ical-manager__grid { grid-template-columns: 1fr; }
+}
+
+/* ─── Pricing Engine + iCal Manager — Mobile ─── */
+@media (max-width: 768px) {
+  .pricing-engine__fields { grid-template-columns: 1fr; }
+  .pricing-engine__fields .form-group--full { grid-column: 1; }
+  .pricing-engine__header { flex-direction: column; gap: var(--space-sm); }
+  .pe-result-total { flex-direction: column; align-items: flex-start; gap: var(--space-xs); }
+  .pe-total-amount { font-size: var(--fs-xl); }
+  .ical-booked-range { grid-template-columns: 1fr; }
+  .pricing-engine__actions { flex-direction: column; }
+  .pricing-engine__actions .btn { width: 100%; justify-content: center; }
+  .pricing-card__tabs { gap: 1px; }
+  .pricing-card__tab { font-size: 0.55rem; padding: 0.35rem 0.25rem; }
+  .pricing__tier-header,
+  .pricing__tier-row { grid-template-columns: 1fr 1fr; gap: var(--space-xs); padding: var(--space-sm) var(--space-md); }
+  .pricing__tier-header span:nth-child(n+3),
+  .pricing__tier-row span:nth-child(n+3) { display: none; }
+  .pricing__tier-note { padding: var(--space-sm) var(--space-md); }
+  .ical-manager__header { flex-direction: column; align-items: flex-start; }
+}
+
+/* ─── Touch targets (iOS / Android) ─── */
+@media (pointer: coarse) {
+  .pricing-card__tab,
+  .pricing-engine__fields input,
+  .pricing-engine__fields select,
+  .pricing-engine__byo { min-height: 44px; }
+  .pricing-card__byo-toggle { min-height: 44px; }
+  .ical-add-form input { min-height: 44px; }
+}

@@ -1,0 +1,157 @@
+/**
+ * iOS Safari fixes — all iPhone / iPad WebKit
+ * Targets WebKit touch devices where 100vh and backdrop-filter misbehave on first paint.
+ */
+
+@supports (-webkit-touch-callout: none) {
+  .hero {
+    min-height: calc(var(--vh, 1vh) * 100);
+  }
+
+  .hero__content {
+    opacity: 1;
+    transform: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(14, 24, 20, 0.62);
+  }
+
+  [data-theme="light"] .hero__content {
+    background: rgba(22, 58, 44, 0.58);
+  }
+
+  .hero .btn--outline {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .header.is-scrolled {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--color-header-scrolled);
+  }
+
+  /* Nearby band — iOS Safari grid + overflow fixes */
+  .about {
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  .about__nearby-band {
+    overflow: visible;
+  }
+
+  .about__nearby[data-animate] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .about__nearby-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .about__nearby-card {
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+    min-height: auto;
+    height: auto;
+    overflow: visible;
+    padding: var(--space-md) var(--space-sm);
+  }
+
+  .about__nearby-place {
+    min-height: 0;
+    overflow: visible;
+    word-break: break-word;
+  }
+
+  .about__nearby-header {
+    max-width: 100%;
+    padding-right: 4.5rem;
+  }
+
+  .about__nearby-decor {
+    width: 5rem;
+    top: 0;
+    right: 0;
+    opacity: 0.45;
+  }
+
+  @media (min-width: 769px) {
+    .about__nearby-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .about__nearby-card {
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      min-height: 11.5rem;
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .header__inner {
+      height: 64px;
+      min-height: 64px;
+      max-height: 64px;
+    }
+
+    .nav {
+      -webkit-transform: translate3d(100%, 0, 0);
+      transform: translate3d(100%, 0, 0);
+      will-change: transform;
+    }
+
+    .nav.is-open {
+      -webkit-transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0);
+    }
+
+    .nav__list {
+      flex: 0 0 auto;
+      margin-top: 0;
+    }
+  }
+}
+
+/* ─── iOS Safari — Pricing Engine & iCal ─── */
+@supports (-webkit-touch-callout: none) {
+
+  /* Prevent zoom on date/select inputs (font-size < 16px triggers zoom) */
+  .pricing-engine__fields input,
+  .pricing-engine__fields select,
+  .ical-add-form input {
+    font-size: 16px;
+  }
+
+  /* Remove default iOS input appearance */
+  .pricing-engine__fields input[type="date"],
+  .pricing-engine__fields select {
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: var(--radius-md);
+  }
+
+  /* Fix tap delay on tab buttons */
+  .pricing-card__tab,
+  .pricing-card__byo-toggle,
+  .pricing-engine__byo {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Ensure pe-result animates correctly on iOS */
+  .pe-result { -webkit-animation: pe-slide-in 0.3s ease; }
+
+  /* iCal drop zone — prevent scroll hijack */
+  .ical-upload-area { touch-action: none; }
+
+  /* Fix overflow clipping on pricing tier table for Safari */
+  .pricing__tier-table { overflow: hidden; -webkit-overflow-scrolling: auto; }
+}
