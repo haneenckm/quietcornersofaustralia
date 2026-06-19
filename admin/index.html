@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Host Dashboard — Quiet Corners of Australia</title>
+<link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f2ec;--surface:#fff;--text:#2b2b2b;--muted:#6b7280;--accent:#4a6741;--accent-light:#e8efe6;--gold:#c89b3c;--border:#e5e0d8;--danger:#c53030;--radius:12px;--shadow:0 4px 24px rgba(0,0,0,.08);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+a{color:var(--accent);}
+.wrap{max-width:1100px;margin:0 auto;padding:2rem 1.25rem;}
+h1,h2{font-family:'Playfair Display',serif;}
+.login-card{max-width:420px;margin:4rem auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow);}
+.login-card h1{font-size:1.5rem;margin-bottom:.25rem;}
+.login-card p{color:var(--muted);font-size:.875rem;margin-bottom:1.5rem;}
+.field{margin-bottom:1rem;}
+.field label{display:block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.35rem;}
+.field input,.field select{width:100%;padding:.75rem 1rem;border:1.5px solid var(--border);border-radius:8px;font-size:1rem;}
+.field input:focus,.field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-light);}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem 1.25rem;border:none;border-radius:8px;font-weight:600;font-size:.875rem;cursor:pointer;transition:opacity .2s;}
+.btn--primary{background:var(--accent);color:#fff;width:100%;}
+.btn--primary:hover{opacity:.9;}
+.btn--outline{background:transparent;border:1.5px solid var(--border);color:var(--text);}
+.btn--sm{padding:.45rem .85rem;font-size:.75rem;}
+.btn--danger{background:var(--danger);color:#fff;}
+.err{color:var(--danger);font-size:.8125rem;margin-top:.75rem;}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:2rem;flex-wrap:wrap;}
+.hdr h1{font-size:1.75rem;}
+.hdr-actions{display:flex;gap:.75rem;align-items:center;}
+.badge{font-size:.68rem;font-weight:700;text-transform:uppercase;background:var(--gold);color:#2b2b2b;padding:.2rem .65rem;border-radius:999px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem;}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;text-align:center;}
+.metric__val{font-family:'Playfair Display',serif;font-size:2rem;color:var(--accent);font-weight:700;}
+.metric__lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:.25rem;}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:1.5rem;overflow:hidden;}
+.panel__hdr{padding:1rem 1.25rem;border-bottom:1px solid var(--border);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.panel__body{padding:1.25rem;}
+table{width:100%;border-collapse:collapse;font-size:.875rem;}
+th,td{padding:.65rem 1rem;text-align:left;border-bottom:1px solid var(--border);}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--bg);}
+.form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.75rem;margin-bottom:1rem;}
+.log-list{max-height:280px;overflow-y:auto;}
+.log-item{display:grid;grid-template-columns:auto 1fr auto;gap:.75rem;padding:.65rem 0;border-bottom:1px solid var(--border);font-size:.8125rem;}
+.log-item:last-child{border-bottom:none;}
+.status-ok{color:var(--accent);font-weight:700;}
+.status-err{color:var(--danger);font-weight:700;}
+.hidden{display:none!important;}
+.notice{background:#fff8e1;border:1.5px solid var(--gold);border-radius:8px;padding:1rem 1.25rem;margin-bottom:1.5rem;font-size:.8125rem;line-height:1.6;color:#5a4a1a;}
+.notice strong{display:block;margin-bottom:.25rem;font-size:.875rem;}
+.api-config{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.65rem 1rem;margin-bottom:1rem;display:flex;gap:.5rem;align-items:center;}
+.api-config input{flex:1;border:1.5px solid var(--border);border-radius:6px;padding:.5rem .75rem;font-size:.875rem;font-family:monospace;}
+.api-config input:focus{outline:none;border-color:var(--accent);}
+.api-config button{white-space:nowrap;}
+@media(max-width:768px){.grid-3{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<!-- Config screen shown when no backend URL is set -->
+<div id="configView" class="wrap hidden">
+  <div class="login-card" style="max-width:480px">
+    <h1>Backend Setup</h1>
+    <p>Enter the URL of your running backend server (Railway, Render, etc.) to connect the dashboard.</p>
+    <div class="field">
+      <label for="backendUrl">Backend URL</label>
+      <input type="url" id="backendUrl" placeholder="https://your-backend.railway.app" autocomplete="off">
+    </div>
+    <button type="button" class="btn btn--primary" id="saveBackendUrl">Connect</button>
+    <p style="margin-top:1rem;font-size:.75rem;color:var(--muted)">
+      This URL is saved in your browser only. Deploy the backend from the <code>server/</code> folder in the repo.
+    </p>
+    <p style="margin-top:1.25rem;font-size:.8125rem;color:var(--muted);text-align:center;"><a href="/">← Back to website</a></p>
+  </div>
+</div>
+
+<div id="loginView" class="wrap hidden">
+  <div class="login-card">
+    <h1>Host Dashboard</h1>
+    <p>Sign in with your registered phone number and password.</p>
+
+    <div class="notice">
+      <strong>Backend connection</strong>
+      Connected to: <span id="connectedUrl" style="font-family:monospace;word-break:break-all"></span>
+      <a href="#" id="changeBackend" style="display:inline-block;margin-top:.35rem;font-size:.75rem">Change</a>
+    </div>
+
+    <form id="loginForm">
+      <div class="field"><label for="phone">Phone Number</label><input type="tel" id="phone" name="phone" placeholder="+61 400 000 000" autocomplete="tel" required></div>
+      <div class="field"><label for="password">Password</label><input type="password" id="password" name="password" autocomplete="current-password" required></div>
+      <button type="submit" class="btn btn--primary">Sign In</button>
+      <p class="err hidden" id="loginErr"></p>
+    </form>
+    <p style="margin-top:1.25rem;font-size:.8125rem;color:var(--muted);text-align:center;"><a href="/">← Back to website</a></p>
+  </div>
+</div>
+
+<div id="dashView" class="wrap hidden">
+  <div class="hdr">
+    <div><h1>Host Dashboard</h1><p style="color:var(--muted);font-size:.875rem;margin-top:.25rem">Manage inventory, calendars, pricing &amp; sync logs</p></div>
+    <div class="hdr-actions">
+      <span class="badge" id="adminPhone"></span>
+      <button type="button" class="btn btn--outline btn--sm" id="syncNow">Sync iCal Now</button>
+      <button type="button" class="btn btn--outline btn--sm" id="logoutBtn">Sign Out</button>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="metric"><div class="metric__val" id="mBlocks">—</div><div class="metric__lbl">Calendar Blocks</div></div>
+    <div class="metric"><div class="metric__val" id="mNights">—</div><div class="metric__lbl">Booked Nights (30d)</div></div>
+    <div class="metric"><div class="metric__val" id="mUnits">3</div><div class="metric__lbl">Physical Units</div></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel__hdr">Inventory &amp; Pricing <button type="button" class="btn btn--outline btn--sm" id="savePrices">Save Prices</button></div>
+    <div class="panel__body" style="overflow-x:auto">
+      <table id="invTable"><thead><tr><th>Unit</th><th>Nightly ($)</th><th>BYO Disc.</th><th>1+ Wk</th><th>1+ Mo</th><th>3+ Mo</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel__hdr">Manual Calendar Block</div>
+    <div class="panel__body">
+      <div class="form-row">
+        <div class="field"><label for="blockUnit">Physical Unit</label>
+          <select id="blockUnit"><option value="single">Single Room</option><option value="double_a">Double Room A</option><option value="double_b">Double Room B</option></select>
+        </div>
+        <div class="field"><label for="blockStart">Start Date</label><input type="date" id="blockStart"></div>
+        <div class="field"><label for="blockEnd">End Date</label><input type="date" id="blockEnd"></div>
+        <div class="field"><label for="blockNote">Note</label><input type="text" id="blockNote" placeholder="Maintenance, hold, etc."></div>
+      </div>
+      <button type="button" class="btn btn--primary btn--sm" id="addBlock" style="width:auto">Add Block</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel__hdr">Recent Calendar Blocks</div>
+    <div class="panel__body" style="overflow-x:auto">
+      <table id="blocksTable"><thead><tr><th>Unit</th><th>Dates</th><th>Source</th><th>Summary</th><th></th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel__hdr">iCal Sync Logs</div>
+    <div class="panel__body log-list" id="syncLogs"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var TOKEN_KEY = 'qc_admin_token';
+  var API_URL_KEY = 'qc_api_url';
+
+  function getApiBase() {
+    var stored = localStorage.getItem(API_URL_KEY);
+    return stored ? stored.replace(/\/$/, '') + '/api' : null;
+  }
+
+  function token() { return localStorage.getItem(TOKEN_KEY); }
+  function setToken(t) { if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY); }
+
+  var loginView  = document.getElementById('loginView');
+  var dashView   = document.getElementById('dashView');
+  var configView = document.getElementById('configView');
+
+  function showConfig() {
+    configView.classList.remove('hidden');
+    loginView.classList.add('hidden');
+    dashView.classList.add('hidden');
+  }
+  function showLogin() {
+    var url = localStorage.getItem(API_URL_KEY) || '';
+    document.getElementById('connectedUrl').textContent = url;
+    configView.classList.add('hidden');
+    loginView.classList.remove('hidden');
+    dashView.classList.add('hidden');
+  }
+  function showDash() {
+    configView.classList.add('hidden');
+    loginView.classList.add('hidden');
+    dashView.classList.remove('hidden');
+  }
+
+  // Backend URL setup
+  document.getElementById('saveBackendUrl').addEventListener('click', function () {
+    var val = document.getElementById('backendUrl').value.trim();
+    if (!val) return;
+    if (!/^https?:\/\//.test(val)) { alert('Please enter a full URL starting with https://'); return; }
+    localStorage.setItem(API_URL_KEY, val);
+    showLogin();
+  });
+
+  document.getElementById('changeBackend').addEventListener('click', function (e) {
+    e.preventDefault();
+    showConfig();
+  });
+
+  function api(path, opts) {
+    var apiBase = getApiBase();
+    if (!apiBase) { showConfig(); throw new Error('No backend URL'); }
+    opts = opts || {};
+    var headers = { 'Content-Type': 'application/json' };
+    if (token()) headers.Authorization = 'Bearer ' + token();
+    return fetch(apiBase + path, {
+      method: opts.method || 'GET',
+      headers: headers,
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    }).then(function (r) {
+      if (r.status === 401) { setToken(null); showLogin(); throw new Error('Session expired'); }
+      return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'Request failed'); return d; });
+    });
+  }
+
+  document.getElementById('loginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errEl = document.getElementById('loginErr');
+    errEl.classList.add('hidden');
+    api('/auth/login', {
+      method: 'POST',
+      body: { phone: document.getElementById('phone').value, password: document.getElementById('password').value }
+    }).then(function (data) {
+      setToken(data.token);
+      document.getElementById('adminPhone').textContent = data.phone;
+      showDash();
+      loadDashboard();
+    }).catch(function (err) {
+      errEl.textContent = err.message;
+      errEl.classList.remove('hidden');
+    });
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', function () { setToken(null); showLogin(); });
+  document.getElementById('syncNow').addEventListener('click', function () {
+    api('/admin/sync', { method: 'POST' }).then(loadDashboard);
+  });
+
+  var inventory = [];
+
+  function loadDashboard() {
+    api('/admin/dashboard').then(function (data) {
+      document.getElementById('mBlocks').textContent = data.totalBlocks;
+      document.getElementById('mNights').textContent = data.bookedNights30d;
+      inventory = data.inventory;
+      renderInventory();
+      renderBlocks(data.recentBlocks);
+      renderLogs(data.syncLogs);
+    });
+  }
+
+  function renderInventory() {
+    var tbody = document.querySelector('#invTable tbody');
+    tbody.innerHTML = inventory.map(function (inv) {
+      return '<tr data-key="' + inv.key + '">' +
+        '<td><strong>' + inv.name + '</strong><br><small style="color:var(--muted)">' + inv.key + '</small></td>' +
+        '<td><input type="number" data-f="nightly_price" value="' + inv.nightly_price + '" style="width:80px;padding:.35rem"></td>' +
+        '<td><input type="number" data-f="byo_discount" value="' + inv.byo_discount + '" style="width:70px;padding:.35rem"></td>' +
+        '<td><input type="number" data-f="short_weekly" value="' + inv.short_weekly + '" style="width:80px;padding:.35rem"></td>' +
+        '<td><input type="number" data-f="long_weekly" value="' + inv.long_weekly + '" style="width:80px;padding:.35rem"></td>' +
+        '<td><input type="number" data-f="vlong_weekly" value="' + inv.vlong_weekly + '" style="width:80px;padding:.35rem"></td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  document.getElementById('savePrices').addEventListener('click', function () {
+    var rows = document.querySelectorAll('#invTable tbody tr');
+    var promises = [];
+    rows.forEach(function (row) {
+      var key = row.getAttribute('data-key');
+      var body = {};
+      row.querySelectorAll('input[data-f]').forEach(function (inp) {
+        body[inp.getAttribute('data-f')] = parseFloat(inp.value);
+      });
+      promises.push(api('/admin/inventory/' + key, { method: 'PUT', body: body }));
+    });
+    Promise.all(promises).then(function () { alert('Prices saved.'); loadDashboard(); });
+  });
+
+  document.getElementById('addBlock').addEventListener('click', function () {
+    var start = document.getElementById('blockStart').value;
+    var end   = document.getElementById('blockEnd').value;
+    if (!start || !end) { alert('Start and end dates required.'); return; }
+    api('/admin/blocks', {
+      method: 'POST',
+      body: {
+        inventory_key: document.getElementById('blockUnit').value,
+        start_date: start,
+        end_date: end,
+        summary: document.getElementById('blockNote').value || 'Manual block'
+      }
+    }).then(function () {
+      document.getElementById('blockStart').value = '';
+      document.getElementById('blockEnd').value   = '';
+      document.getElementById('blockNote').value  = '';
+      loadDashboard();
+    });
+  });
+
+  function renderBlocks(blocks) {
+    var tbody = document.querySelector('#blocksTable tbody');
+    if (!blocks || !blocks.length) { tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted)">No blocks yet.</td></tr>'; return; }
+    tbody.innerHTML = blocks.map(function (b) {
+      return '<tr><td>' + b.inventory_key + '</td><td>' + b.start_date + ' → ' + b.end_date + '</td>' +
+        '<td>' + b.source + '</td><td>' + (b.summary || '—') + '</td>' +
+        '<td>' + (b.source === 'manual' ? '<button class="btn btn--danger btn--sm" data-del="' + b.id + '">Remove</button>' : '—') + '</td></tr>';
+    }).join('');
+    tbody.querySelectorAll('[data-del]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (!confirm('Remove this block?')) return;
+        api('/admin/blocks/' + btn.getAttribute('data-del'), { method: 'DELETE' }).then(loadDashboard);
+      });
+    });
+  }
+
+  function renderLogs(logs) {
+    var el = document.getElementById('syncLogs');
+    if (!logs || !logs.length) { el.innerHTML = '<p style="color:var(--muted)">No sync logs yet.</p>'; return; }
+    el.innerHTML = logs.map(function (l) {
+      return '<div class="log-item"><span class="' + (l.status === 'success' ? 'status-ok' : 'status-err') + '">' + l.status + '</span>' +
+        '<span>' + (l.inventory_key || 'all') + ' — ' + (l.message || '') + '</span>' +
+        '<span style="color:var(--muted);white-space:nowrap">' + l.created_at + '</span></div>';
+    }).join('');
+  }
+
+  // Boot: check if backend URL is configured
+  if (!localStorage.getItem(API_URL_KEY)) {
+    showConfig();
+  } else if (token()) {
+    api('/auth/me').then(function (data) {
+      document.getElementById('adminPhone').textContent = data.phone;
+      showDash();
+      loadDashboard();
+    }).catch(showLogin);
+  } else {
+    showLogin();
+  }
+
+})();
+</script>
+</body>
+</html>
