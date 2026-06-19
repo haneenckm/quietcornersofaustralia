@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Quiet Corners of Australia — Main JavaScript
  * Navigation, scroll animations, testimonials slider, form handling,
  * interactive pricing engine, and iCal booking feed parser.
@@ -48,7 +48,7 @@
 
   var WHATSAPP = (function () {
     var meta = document.querySelector('meta[name="qc-whatsapp"]');
-    return (meta && meta.content) ? meta.content.replace(/\D/g, '') : '61434629664';
+    return (meta && meta.content) ? meta.content.replace(/\D/g, '') : '61402745853';
   })();
 
   var API_BASE = (function () {
@@ -611,7 +611,7 @@
 
     if (channel === 'whatsapp') {
       var message = buildBookingMessage(form);
-      var number  = (form.dataset.whatsapp || '61434629664').replace(/\D/g, '');
+      var number  = (form.dataset.whatsapp || '61402745853').replace(/\D/g, '');
       window.open('https://wa.me/' + number + '?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
       setBookingButtonLabel(btn, 'Opening WhatsApp…');
       form.reset();
