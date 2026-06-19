@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 
 const fs = require('fs');
 const path = require('path');
@@ -243,7 +243,7 @@ function initDb(db) {
   }
 
   if (store.admin_users.length === 0) {
-    const phone = process.env.ADMIN_PHONE || '+61400000000';
+    const phone = process.env.ADMIN_PHONE || '+61402745853';
     const password = process.env.ADMIN_PASSWORD || 'changeme';
     store.admin_users.push({
       id: 1,

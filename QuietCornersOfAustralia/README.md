@@ -1,4 +1,4 @@
-# Quiet Corners of Australia
+﻿# Quiet Corners of Australia
 
 A modern, professional, fully responsive accommodation website for **Quiet Corners of Australia** — peaceful shared accommodation for healthcare professionals in Woodchester, South Australia.
 
@@ -89,7 +89,7 @@ npm start
 
 | Field | Default value |
 |-------|----------------|
-| Phone | `+61400000000` |
+| Phone | `+61402745853` |
 | Password | `changeme` |
 
 There is no separate username — sign in with your phone number and password. The admin account is created once on first server start and stored in `server/data/store.json`. To reset credentials, delete the `admin_users` array in that file and restart the server with new values in `.env`.
