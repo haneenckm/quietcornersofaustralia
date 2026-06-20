@@ -26,6 +26,73 @@
 <link rel="stylesheet" href="css/ios-fixes.css">
 <link rel="stylesheet" href="css/polish.css">
 <link rel="stylesheet" href="css/light-theme.css">
+<style>
+/* ═══════════════════════════════════════════════
+   GUEST INFO CARDS
+═══════════════════════════════════════════════ */
+.guest-info{padding-block:clamp(2rem,4vw,3rem);background:var(--color-bg);}
+.guest-info__header{text-align:center;margin-bottom:clamp(1.25rem,2.5vw,2rem);}
+.guest-info__label{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:var(--color-gold);margin-bottom:.5rem;}
+.guest-info__title{font-family:var(--font-heading);font-size:clamp(1.3rem,3vw,1.75rem);color:var(--color-text);margin-bottom:.35rem;}
+.guest-info__sub{font-size:var(--fs-sm);color:var(--color-text-muted);}
+.guest-info__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-md);}
+@media(max-width:900px){.guest-info__grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:480px){.guest-info__grid{grid-template-columns:1fr;}}
+
+.gi-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:1.35rem 1.25rem 1.25rem;box-shadow:var(--shadow-card);display:flex;flex-direction:column;align-items:flex-start;gap:.6rem;transition:transform var(--transition-base),box-shadow var(--transition-base),border-color var(--transition-base);}
+.gi-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-card-hover);border-color:rgba(200,155,60,.35);}
+.gi-card__icon{width:40px;height:40px;border-radius:var(--radius-md);background:var(--color-accent-light);color:var(--color-accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.gi-card__title{font-family:var(--font-heading);font-size:var(--fs-base);font-weight:600;color:var(--color-text);line-height:1.25;}
+.gi-card__desc{font-size:.8125rem;color:var(--color-text-muted);line-height:1.55;flex:1;}
+.gi-card__btn{display:inline-flex;align-items:center;gap:.35rem;margin-top:.35rem;padding:.45rem .9rem;border-radius:var(--radius-full);font-size:.78rem;font-weight:600;border:1.5px solid var(--color-accent);color:var(--color-accent);background:transparent;cursor:pointer;transition:background var(--transition-fast),color var(--transition-fast);-webkit-tap-highlight-color:transparent;}
+.gi-card__btn:hover{background:var(--color-accent);color:#fff;}
+.gi-card__btn svg{flex-shrink:0;}
+
+/* ═══════════════════════════════════════════════
+   INFO MODALS
+═══════════════════════════════════════════════ */
+.info-modal-backdrop{position:fixed;inset:0;z-index:2000;background:rgba(14,24,20,.65);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease;}
+.info-modal-backdrop.is-open{opacity:1;visibility:visible;}
+.info-modal{background:var(--color-surface);border-radius:var(--radius-xl);box-shadow:0 24px 64px rgba(0,0,0,.22);width:100%;max-width:660px;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;transform:translateY(20px) scale(.98);transition:transform .3s cubic-bezier(.34,1.2,.64,1);}
+.info-modal-backdrop.is-open .info-modal{transform:translateY(0) scale(1);}
+.info-modal__head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-md);padding:1.1rem 1.5rem;border-bottom:1px solid var(--color-border);flex-shrink:0;}
+.info-modal__title{font-family:var(--font-heading);font-size:var(--fs-lg);color:var(--color-text);font-weight:600;}
+.info-modal__actions{display:flex;align-items:center;gap:.5rem;}
+.info-modal__act-btn{display:inline-flex;align-items:center;gap:.3rem;padding:.38rem .75rem;border-radius:var(--radius-full);font-size:.75rem;font-weight:600;border:1.5px solid var(--color-border);background:transparent;color:var(--color-text-muted);cursor:pointer;transition:all var(--transition-fast);}
+.info-modal__act-btn:hover{border-color:var(--color-accent);color:var(--color-accent);}
+.info-modal__close{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--color-border);background:transparent;color:var(--color-text-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--transition-fast);flex-shrink:0;}
+.info-modal__close:hover{border-color:var(--color-accent);color:var(--color-accent);background:var(--color-accent-light);}
+.info-modal__body{overflow-y:auto;padding:1.5rem;flex:1;-webkit-overflow-scrolling:touch;}
+/* Modal content typography */
+.info-modal__body h3{font-family:var(--font-heading);font-size:var(--fs-base);font-weight:600;color:var(--color-accent);margin:1.1rem 0 .45rem;padding-bottom:.35rem;border-bottom:1px solid var(--color-border);}
+.info-modal__body h3:first-child{margin-top:0;}
+.info-modal__body ul{list-style:none;display:flex;flex-direction:column;gap:.4rem;margin-bottom:.75rem;}
+.info-modal__body ul li{display:flex;align-items:flex-start;gap:.55rem;font-size:.9rem;line-height:1.6;color:var(--color-text);}
+.info-modal__body ul li::before{content:'';display:block;width:6px;height:6px;border-radius:50%;background:var(--color-gold);margin-top:.55rem;flex-shrink:0;}
+.info-modal__body p{font-size:.9rem;color:var(--color-text-muted);line-height:1.65;margin-bottom:.65rem;}
+.info-modal__body .modal-alert{background:rgba(197,48,48,.07);border-left:3px solid #c53030;border-radius:0 8px 8px 0;padding:.55rem .9rem;font-size:.85rem;color:#c53030;font-weight:500;margin:.6rem 0;}
+.info-modal__body .modal-note{background:var(--color-secondary-light);border-left:3px solid var(--color-gold);border-radius:0 8px 8px 0;padding:.55rem .9rem;font-size:.85rem;color:#7a5a1a;margin:.6rem 0;}
+/* WiFi cred box inside modal */
+.modal-wifi{background:var(--color-accent);border-radius:var(--radius-md);padding:1rem 1.25rem;margin:.75rem 0;display:grid;grid-template-columns:1fr 1fr;gap:.75rem;}
+.modal-wifi__item{background:rgba(255,255,255,.12);border-radius:8px;padding:.65rem .85rem;}
+.modal-wifi__lbl{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:rgba(248,245,240,.65);margin-bottom:.2rem;}
+.modal-wifi__val{font-size:1.05rem;font-weight:700;color:#F8F5F0;letter-spacing:.06em;font-family:monospace;}
+
+/* ═══════════════════════════════════════════════
+   HOUSE RULES AGREEMENT CHECKBOX
+═══════════════════════════════════════════════ */
+.rules-agree{display:flex;align-items:flex-start;gap:.6rem;padding:.75rem 1rem;background:var(--color-secondary-light);border:1px solid rgba(200,155,60,.3);border-radius:var(--radius-md);margin-bottom:var(--space-md);cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.rules-agree input{width:16px;height:16px;accent-color:var(--color-accent);flex-shrink:0;margin-top:.18rem;cursor:pointer;}
+.rules-agree__text{font-size:var(--fs-xs);color:var(--color-text);line-height:1.5;}
+.rules-agree__link{color:var(--color-accent);font-weight:600;text-decoration:underline;cursor:pointer;background:none;border:none;padding:0;font-size:inherit;font-family:inherit;}
+.rules-agree__link:hover{color:var(--color-accent-hover);}
+
+/* Room card rules link */
+.room-rules-link{display:inline-flex;align-items:center;gap:.3rem;margin-top:.6rem;font-size:.75rem;font-weight:600;color:var(--color-text-muted);background:none;border:none;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:2px;-webkit-tap-highlight-color:transparent;}
+.room-rules-link:hover{color:var(--color-accent);}
+
+@media print{.info-modal-backdrop{position:static;opacity:1;visibility:visible;background:none;backdrop-filter:none;display:block;padding:0;}.info-modal{max-height:none;box-shadow:none;border-radius:0;}.info-modal__head{border-bottom:2px solid #000;}.info-modal__act-btn,.info-modal__close{display:none;}}
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -609,6 +676,7 @@ a.contact__quick-value:hover{color:#fff;text-decoration:underline;}
         </div>
         <ul class="pricing-card__features"><li>Max 1 guest</li><li>Utilities included</li><li>Shared bathroom &amp; shower</li><li>Shared kitchen, lounge &amp; dining</li><li>Pet-friendly outdoor area (by arrangement)</li></ul>
         <button type="button" class="btn btn--outline btn--full js-select-room" data-room="single" data-max-guests="1">Select This Room</button>
+        <button type="button" class="room-rules-link" data-modal="modal-house-rules"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="1.5"/></svg> View House Rules</button>
       </article>
 
       <!-- DOUBLE ROOM A -->
@@ -639,6 +707,7 @@ a.contact__quick-value:hover{color:#fff;text-decoration:underline;}
         </div>
         <ul class="pricing-card__features"><li>Max 2 guests (queen bed)</li><li>1 guest: $120/night &middot; 2 guests: $160/night</li><li>Utilities included</li><li>Shared bathroom &amp; shower</li><li>Shared kitchen, lounge &amp; dining</li><li>Pet-friendly outdoor area (by arrangement)</li></ul>
         <button type="button" class="btn btn--primary btn--full js-select-room" data-room="double_a" data-max-guests="2">Select This Room</button>
+        <button type="button" class="room-rules-link" data-modal="modal-house-rules"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="1.5"/></svg> View House Rules</button>
       </article>
 
       <!-- DOUBLE ROOM B -->
@@ -669,9 +738,7 @@ a.contact__quick-value:hover{color:#fff;text-decoration:underline;}
         </div>
         <ul class="pricing-card__features"><li>Max 2 guests (queen bed)</li><li>1 guest: $120/night &middot; 2 guests: $160/night</li><li>Utilities included</li><li>Shared bathroom &amp; shower</li><li>Shared kitchen, lounge &amp; dining</li><li>Pet-friendly outdoor area (by arrangement)</li></ul>
         <button type="button" class="btn btn--primary btn--full js-select-room" data-room="double_b" data-max-guests="2">Select This Room</button>
-      </article>
-
-    </div><!-- /pricing__grid -->
+        <button type="button" class="room-rules-link" data-modal="modal-house-rules"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="1.5"/></svg> View House Rules</button>
 
     <!-- Weekly Rate Table -->
     <div class="pricing__tier-table" data-animate="fade-up">
@@ -1058,6 +1125,10 @@ a.contact__quick-value:hover{color:#fff;text-decoration:underline;}
             <textarea id="bookingNotes" name="notes" rows="4" placeholder="Any special requests, arrival instructions, questions..."></textarea>
           </div>
           <div class="contact__form-actions">
+            <label class="rules-agree" style="grid-column:1/-1;margin-bottom:0;cursor:default;">
+              <input type="checkbox" id="bookingRulesAgree" required>
+              <span class="rules-agree__text">I have read and agree to the <button type="button" class="rules-agree__link" data-modal="modal-house-rules">House Rules</button></span>
+            </label>
             <button type="button" class="contact__btn contact__btn--whatsapp" id="bookingWhatsAppBtn">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
               Send on WhatsApp
@@ -1109,6 +1180,206 @@ a.contact__quick-value:hover{color:#fff;text-decoration:underline;}
     </div>
   </div>
 </section>
+
+<!-- ═══════════════════ GUEST INFORMATION ═══════════════════ -->
+<section class="guest-info" aria-label="Guest Information">
+  <div class="container">
+    <div class="guest-info__header" data-animate="fade-up">
+      <span class="guest-info__label">Your Stay</span>
+      <h2 class="guest-info__title">Guest Information</h2>
+      <p class="guest-info__sub">Helpful information for your stay.</p>
+    </div>
+    <div class="guest-info__grid" data-animate="fade-up">
+
+      <!-- Card 1: House Rules -->
+      <div class="gi-card">
+        <div class="gi-card__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 class="gi-card__title">House Rules</h3>
+        <p class="gi-card__desc">Important information about quiet hours, guests, smoking, events, and property guidelines.</p>
+        <button type="button" class="gi-card__btn" data-modal="modal-house-rules">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/></svg>
+          View Rules
+        </button>
+      </div>
+
+      <!-- Card 2: Pet Policy -->
+      <div class="gi-card">
+        <div class="gi-card__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M10 5.172C10 3.782 8.423 2 6.5 2S3 3.782 3 5.172c0 1.39.978 2.57 2.5 3.14M14 5.172C14 3.782 15.577 2 17.5 2S21 3.782 21 5.172c0 1.39-.978 2.57-2.5 3.14M4.5 11.5C3 10 1.5 10.5 1.5 12S3 15 5 14.5M19.5 11.5C21 10 22.5 10.5 22.5 12S21 15 19 14.5M12 22c-4 0-7-2-7-5.5 0-2 1.5-3.5 3-4.5l2-1 2 1 2-1 2 1c1.5 1 3 2.5 3 4.5 0 3.5-3 5.5-7 5.5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3 class="gi-card__title">Pet Policy</h3>
+        <p class="gi-card__desc">Pet accommodation information, outdoor pet areas, and prior approval requirements.</p>
+        <button type="button" class="gi-card__btn" data-modal="modal-pet-policy">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/></svg>
+          View Policy
+        </button>
+      </div>
+
+      <!-- Card 3: TV & Wi-Fi -->
+      <div class="gi-card">
+        <div class="gi-card__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12.55a11 11 0 0114.08 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0M12 20h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 class="gi-card__title">TV &amp; Wi-Fi</h3>
+        <p class="gi-card__desc">Wi-Fi credentials, Netflix, Prime Video, SBS streaming, and troubleshooting guide.</p>
+        <button type="button" class="gi-card__btn" data-modal="modal-tv-wifi">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/></svg>
+          Open Guide
+        </button>
+      </div>
+
+      <!-- Card 4: Property Manual -->
+      <div class="gi-card">
+        <div class="gi-card__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 19.5A2.5 2.5 0 016.5 17H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 class="gi-card__title">Property Manual</h3>
+        <p class="gi-card__desc">Laundry use, water conservation, bathroom etiquette, and useful stay information.</p>
+        <button type="button" class="gi-card__btn" data-modal="modal-property-manual">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/></svg>
+          Open Manual
+        </button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ MODALS ═══════════════════ -->
+
+<!-- Modal 1: House Rules -->
+<div class="info-modal-backdrop" id="modal-house-rules" role="dialog" aria-modal="true" aria-labelledby="modal-house-rules-title" aria-hidden="true">
+  <div class="info-modal">
+    <div class="info-modal__head">
+      <h2 class="info-modal__title" id="modal-house-rules-title">House Rules</h2>
+      <div class="info-modal__actions">
+        <button type="button" class="info-modal__act-btn" onclick="window.print()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><polyline points="6 9 6 2 18 2 18 9" stroke="currentColor" stroke-width="1.5"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" stroke="currentColor" stroke-width="1.5"/><rect x="6" y="14" width="12" height="8" stroke="currentColor" stroke-width="1.5"/></svg> Print</button>
+        <a href="house-rules.html" target="_blank" rel="noopener" class="info-modal__act-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" stroke="currentColor" stroke-width="1.5"/><polyline points="7 10 12 15 17 10" stroke="currentColor" stroke-width="1.5"/><line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" stroke-width="1.5"/></svg> Full Page</a>
+        <button type="button" class="info-modal__close" data-close-modal aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="info-modal__body">
+      <h3>1. Respect for Other Guests</h3>
+      <ul><li>Treat all guests and the host with courtesy at all times.</li><li>Be mindful of noise in shared spaces — kitchen, lounge, bathrooms.</li><li>Do not enter another guest's bedroom without invitation.</li><li>Leave shared spaces clean and tidy after use.</li><li>Harassment of any kind will result in immediate termination of stay.</li></ul>
+      <h3>2. Quiet Hours</h3>
+      <ul><li><strong>10:00 PM — 7:00 AM daily.</strong></li><li>No loud music, TV, phone calls, or disruptive noise during quiet hours.</li><li>Use headphones when watching content late at night.</li></ul>
+      <div class="modal-note">Many guests are healthcare workers on shift work. Please be considerate of those sleeping during the day too.</div>
+      <h3>3. Room Occupancy</h3>
+      <ul><li><strong>Single Room:</strong> Maximum 1 guest.</li><li><strong>Double Room A:</strong> Maximum 2 guests.</li><li><strong>Double Room B:</strong> Maximum 2 guests.</li><li>Only registered guests may sleep in the booked room.</li></ul>
+      <h3>4. Smoking &amp; Vaping</h3>
+      <ul><li>Strictly prohibited inside the house and all covered areas.</li><li>Only permitted in designated outdoor open-air areas.</li><li>Indoor smoking incurs a deep-cleaning fee.</li></ul>
+      <h3>5. Events &amp; Gatherings</h3>
+      <ul><li>No parties or large gatherings permitted.</li><li>One visitor at a time, with prior host approval.</li><li>Visitors must not stay overnight unless booked as a guest.</li></ul>
+      <div class="modal-alert">Unapproved gatherings will result in immediate eviction and forfeiture of remaining stay.</div>
+      <h3>6. Fault Reporting</h3>
+      <ul><li>Report faults or accidental damage to the host immediately.</li><li>Do not attempt to repair appliances or plumbing yourself.</li><li>In emergency: call <strong>000</strong> first, then contact the host.</li></ul>
+      <h3>Host Contact — Anoop</h3>
+      <p>WhatsApp / Phone: <a href="https://wa.me/61402745853" target="_blank" rel="noopener noreferrer">+61 402 745 853</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 2: Pet Policy -->
+<div class="info-modal-backdrop" id="modal-pet-policy" role="dialog" aria-modal="true" aria-labelledby="modal-pet-policy-title" aria-hidden="true">
+  <div class="info-modal">
+    <div class="info-modal__head">
+      <h2 class="info-modal__title" id="modal-pet-policy-title">Pet Policy</h2>
+      <div class="info-modal__actions">
+        <button type="button" class="info-modal__act-btn" onclick="window.print()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><polyline points="6 9 6 2 18 2 18 9" stroke="currentColor" stroke-width="1.5"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" stroke="currentColor" stroke-width="1.5"/><rect x="6" y="14" width="12" height="8" stroke="currentColor" stroke-width="1.5"/></svg> Print</button>
+        <button type="button" class="info-modal__close" data-close-modal aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="info-modal__body">
+      <div class="modal-alert">Pets are NOT permitted inside the house at any time.</div>
+      <h3>Pet Rules</h3>
+      <ul>
+        <li>Pets may only be accommodated by <strong>prior written arrangement</strong> with the host.</li>
+        <li>The property has <strong>3 resident outdoor dogs</strong> — guest pets must be compatible.</li>
+        <li>Approved guest pets are restricted to designated outside areas only.</li>
+        <li>Pet owners are fully responsible for their animal's behaviour and any damage caused.</li>
+        <li>A pet fee applies to all stays involving guest pets.</li>
+        <li>Any pet found inside the house will result in immediate termination of stay.</li>
+      </ul>
+      <div class="modal-note">Contact Anoop before booking to discuss pet approval. Do not bring a pet without prior approval.</div>
+      <h3>Requesting Pet Approval</h3>
+      <ul>
+        <li>Message the host via WhatsApp with your pet's breed, size, and temperament.</li>
+        <li>Approval must be confirmed in writing before arrival.</li>
+        <li>The pet fee will be added to your booking total.</li>
+      </ul>
+      <h3>Host Contact — Anoop</h3>
+      <p>WhatsApp: <a href="https://wa.me/61402745853?text=Hi%20Anoop%2C%20I%27d%20like%20to%20request%20pet%20approval%20for%20my%20stay." target="_blank" rel="noopener noreferrer">+61 402 745 853</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 3: TV & Wi-Fi -->
+<div class="info-modal-backdrop" id="modal-tv-wifi" role="dialog" aria-modal="true" aria-labelledby="modal-tv-wifi-title" aria-hidden="true">
+  <div class="info-modal">
+    <div class="info-modal__head">
+      <h2 class="info-modal__title" id="modal-tv-wifi-title">TV &amp; Wi-Fi Guide</h2>
+      <div class="info-modal__actions">
+        <button type="button" class="info-modal__act-btn" onclick="window.print()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><polyline points="6 9 6 2 18 2 18 9" stroke="currentColor" stroke-width="1.5"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" stroke="currentColor" stroke-width="1.5"/><rect x="6" y="14" width="12" height="8" stroke="currentColor" stroke-width="1.5"/></svg> Print</button>
+        <a href="manual.html" target="_blank" rel="noopener" class="info-modal__act-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" stroke="currentColor" stroke-width="1.5"/><polyline points="7 10 12 15 17 10" stroke="currentColor" stroke-width="1.5"/><line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" stroke-width="1.5"/></svg> Full Guide</a>
+        <button type="button" class="info-modal__close" data-close-modal aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="info-modal__body">
+      <h3>Wi-Fi Credentials</h3>
+      <div class="modal-wifi">
+        <div class="modal-wifi__item"><div class="modal-wifi__lbl">Network Name</div><div class="modal-wifi__val">Activ8me-18EAE3</div></div>
+        <div class="modal-wifi__item"><div class="modal-wifi__lbl">Password</div><div class="modal-wifi__val">1BBFDD65</div></div>
+      </div>
+      <h3>Connecting</h3>
+      <ul><li>Open Wi-Fi settings and select <strong>Activ8me-18EAE3</strong>.</li><li>Enter password: <strong>1BBFDD65</strong> (all uppercase, case-sensitive).</li><li>If no internet after connecting, wait 30 seconds or restart the router.</li></ul>
+      <h3>Streaming Services</h3>
+      <ul><li><strong>Netflix</strong> — use the house guest profile. Do not change passwords.</li><li><strong>Prime Video</strong> — house account available. No purchases.</li><li><strong>SBS On Demand</strong> — free, no login required for most content.</li></ul>
+      <div class="modal-note">Do not save personal passwords on the shared TV. Sign out of any personal accounts when done.</div>
+      <h3>Quiet Hours — Sound</h3>
+      <ul><li>Shared TV must be off or very low after <strong>10:00 PM</strong>.</li><li>Use headphones in your room after quiet hours.</li></ul>
+      <h3>Common Fixes</h3>
+      <ul><li><strong>Blue screen on TV:</strong> Press Source/Input → select Smart TV or HDMI 1.</li><li><strong>Slow internet:</strong> Avoid large downloads during 6–10 PM peak hours.</li><li><strong>App won't load:</strong> Close and reopen the app. Check Wi-Fi is connected.</li></ul>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 4: Property Manual -->
+<div class="info-modal-backdrop" id="modal-property-manual" role="dialog" aria-modal="true" aria-labelledby="modal-property-manual-title" aria-hidden="true">
+  <div class="info-modal">
+    <div class="info-modal__head">
+      <h2 class="info-modal__title" id="modal-property-manual-title">Property Manual</h2>
+      <div class="info-modal__actions">
+        <button type="button" class="info-modal__act-btn" onclick="window.print()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><polyline points="6 9 6 2 18 2 18 9" stroke="currentColor" stroke-width="1.5"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" stroke="currentColor" stroke-width="1.5"/><rect x="6" y="14" width="12" height="8" stroke="currentColor" stroke-width="1.5"/></svg> Print</button>
+        <button type="button" class="info-modal__close" data-close-modal aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="info-modal__body">
+      <h3>Bathroom &amp; Toilet</h3>
+      <ul><li>Leave the bathroom clean after every use. Wipe surfaces, hang towels.</li><li>Only flush toilet paper — no wet wipes or sanitary products.</li><li>Use a drain catcher and remove hair after showering.</li><li>Report any plumbing issues to the host immediately.</li></ul>
+      <h3>Water Use</h3>
+      <ul><li>The property uses <strong>tank water</strong> — please be conservative.</li><li>Do not leave taps running unnecessarily.</li><li>Report any leaks or dripping taps promptly.</li></ul>
+      <div class="modal-note">Woodchester is a rural area. Tank water conservation is important for the entire property.</div>
+      <h3>Laundry</h3>
+      <ul><li>Laundry access available — check with host for details.</li><li>Remove laundry promptly when done. Do not leave overnight.</li><li>Use only recommended detergent in correct amounts.</li></ul>
+      <h3>Kitchen &amp; Shared Spaces</h3>
+      <ul><li>Clean up after cooking — wipe benches, wash dishes, put away items.</li><li>Label your food in the fridge if staying longer than 2 nights.</li><li>Leave the shared lounge tidy after use.</li></ul>
+      <h3>Fault Reporting</h3>
+      <ul><li>Report any faults, damage, or maintenance issues to the host promptly.</li><li>Do not attempt repairs yourself.</li><li>Emergency: call <strong>000</strong> first, then contact Anoop.</li></ul>
+      <h3>Host Contact — Anoop</h3>
+      <p>WhatsApp / Phone: <a href="https://wa.me/61402745853" target="_blank" rel="noopener noreferrer">+61 402 745 853</a></p>
+    </div>
+  </div>
+</div>
 
 <!-- ═══════════════════ FOOTER ═══════════════════ -->
 <footer class="footer" aria-label="Site footer">

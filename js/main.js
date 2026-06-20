@@ -1055,3 +1055,91 @@
   else boot();
 
 })();
+
+  /* ─────────────────────────────────────────
+     INFO MODALS
+  ───────────────────────────────────────── */
+  (function initInfoModals() {
+    var openModal = null;
+    var lastFocus = null;
+
+    function open(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      lastFocus = document.activeElement;
+      openModal = el;
+      el.classList.add('is-open');
+      el.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      // focus first focusable inside
+      var first = el.querySelector('button,a,[tabindex]');
+      if (first) setTimeout(function () { first.focus(); }, 50);
+    }
+
+    function close() {
+      if (!openModal) return;
+      openModal.classList.remove('is-open');
+      openModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      openModal = null;
+      if (lastFocus) { lastFocus.focus(); lastFocus = null; }
+    }
+
+    // Open via data-modal attribute on any element
+    document.addEventListener('click', function (e) {
+      var trigger = e.target.closest('[data-modal]');
+      if (trigger) { e.preventDefault(); open(trigger.getAttribute('data-modal')); return; }
+      var closeBtn = e.target.closest('[data-close-modal]');
+      if (closeBtn) { close(); return; }
+      // Click on backdrop (outside .info-modal)
+      if (openModal && e.target === openModal) { close(); return; }
+    });
+
+    // Keyboard: Escape to close, Tab trap
+    document.addEventListener('keydown', function (e) {
+      if (!openModal) return;
+      if (e.key === 'Escape') { close(); return; }
+      if (e.key === 'Tab') {
+        var focusable = Array.from(openModal.querySelectorAll('button,a,input,[tabindex]:not([tabindex="-1"])'));
+        if (!focusable.length) return;
+        var first = focusable[0], last = focusable[focusable.length - 1];
+        if (e.shiftKey) { if (document.activeElement === first) { e.preventDefault(); last.focus(); } }
+        else            { if (document.activeElement === last)  { e.preventDefault(); first.focus(); } }
+      }
+    });
+  })();
+
+  /* ─────────────────────────────────────────
+     BOOKING FORM — RULES AGREE CHECKBOX
+  ───────────────────────────────────────── */
+  (function initRulesAgree() {
+    var waBtn = document.getElementById('bookingWhatsAppBtn');
+    if (!waBtn) return;
+
+    waBtn.addEventListener('click', function (e) {
+      var checkbox = document.getElementById('bookingRulesAgree');
+      if (checkbox && !checkbox.checked) {
+        e.stopImmediatePropagation();
+        // Shake the checkbox label
+        var label = checkbox.closest('.rules-agree');
+        if (label) {
+          label.style.outline = '2px solid #c53030';
+          label.style.outlineOffset = '2px';
+          setTimeout(function () { label.style.outline = ''; label.style.outlineOffset = ''; }, 2000);
+        }
+        // Show inline error
+        var existing = document.getElementById('rulesAgreeError');
+        if (!existing) {
+          var err = document.createElement('p');
+          err.id = 'rulesAgreeError';
+          err.style.cssText = 'font-size:.8rem;color:#c53030;margin-top:.35rem;font-weight:500;';
+          err.textContent = 'Please read and agree to the House Rules before submitting.';
+          if (label && label.parentNode) label.parentNode.insertBefore(err, label.nextSibling);
+          setTimeout(function () { var e2 = document.getElementById('rulesAgreeError'); if (e2) e2.remove(); }, 3500);
+        }
+        return;
+      }
+      // Checkbox is checked — let existing WhatsApp handler run
+    }, true); // useCapture so we intercept before the original handler
+  })();
+
