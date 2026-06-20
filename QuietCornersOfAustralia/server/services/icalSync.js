@@ -200,6 +200,14 @@ function getCalendarStatus(db, product, year, month) {
       status.available = !isNightBlocked(db, 'single', dateStr);
       status.unitsFree = status.available ? 1 : 0;
       if (!status.available) status.source = 'airbnb';
+    } else if (product === 'double_a') {
+      status.available = !isNightBlocked(db, 'double_a', dateStr);
+      status.unitsFree = status.available ? 1 : 0;
+      if (!status.available) status.source = 'airbnb';
+    } else if (product === 'double_b') {
+      status.available = !isNightBlocked(db, 'double_b', dateStr);
+      status.unitsFree = status.available ? 1 : 0;
+      if (!status.available) status.source = 'airbnb';
     } else if (product === 'double') {
       var aFree = !isNightBlocked(db, 'double_a', dateStr);
       var bFree = !isNightBlocked(db, 'double_b', dateStr);
@@ -208,9 +216,9 @@ function getCalendarStatus(db, product, year, month) {
       if (!status.available) status.source = 'airbnb';
       else if (!aFree || !bFree) status.source = 'partial';
     } else {
-      var sFree = !isNightBlocked(db, 'single', dateStr);
-      var da = !isNightBlocked(db, 'double_a', dateStr);
-      var dbFree = !isNightBlocked(db, 'double_b', dateStr);
+      var sFree  = !isNightBlocked(db, 'single',   dateStr);
+      var da     = !isNightBlocked(db, 'double_a',  dateStr);
+      var dbFree = !isNightBlocked(db, 'double_b',  dateStr);
       status.available = sFree || da || dbFree;
       status.unitsFree = (sFree ? 1 : 0) + (da ? 1 : 0) + (dbFree ? 1 : 0);
     }

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="House Rules — Quiet Corners of Australia (Woody House By QCOA). Please read before your stay at 46 Rodwell Road, Woodchester SA 5255.">
+<title>House Rules | Quiet Corners of Australia</title>
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green:   #1F4D3A;
+    --green-dk:#163A2C;
+    --gold:    #C89B3C;
+    --bg:      #F8F5F0;
+    --bg-alt:  #F0EBE3;
+    --surface: #FFFFFF;
+    --text:    #1A2420;
+    --muted:   #5C5C5C;
+    --border:  #E5DFD4;
+    --radius:  14px;
+    --shadow:  0 4px 24px rgba(31,77,58,.08);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  a { color: var(--green); }
+  a:hover { color: var(--green-dk); }
+
+  /* ── Header ── */
+  .site-header { background: var(--green); padding: 1.25rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .site-header__logo { display: flex; align-items: center; gap: .75rem; text-decoration: none; }
+  .site-header__logo img { width: 40px; height: auto; filter: brightness(0) invert(1); }
+  .site-header__name { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: #F8F5F0; line-height: 1.2; }
+  .site-header__name span { display: block; font-family: Inter, sans-serif; font-size: .65rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgba(248,245,240,.7); }
+  .site-header__back { font-size: .8125rem; font-weight: 600; color: rgba(248,245,240,.85); text-decoration: none; padding: .45rem .9rem; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; transition: background .2s; }
+  .site-header__back:hover { background: rgba(255,255,255,.12); color: #fff; }
+
+  /* ── Hero ── */
+  .hero { background: linear-gradient(135deg, var(--green) 0%, var(--green-dk) 100%); padding: 3rem 1.5rem 2.5rem; text-align: center; }
+  .hero__label { display: inline-block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .18em; color: var(--gold); margin-bottom: .75rem; }
+  .hero__title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3rem); color: #F8F5F0; margin-bottom: .75rem; }
+  .hero__sub { font-size: .9375rem; color: rgba(248,245,240,.8); max-width: 480px; margin: 0 auto 1.25rem; }
+  .hero__address { display: inline-flex; align-items: center; gap: .4rem; font-size: .8125rem; font-weight: 600; color: var(--gold); background: rgba(200,155,60,.15); padding: .4rem .9rem; border-radius: 999px; border: 1px solid rgba(200,155,60,.3); }
+
+  /* ── Layout ── */
+  .wrap { max-width: 860px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+
+  /* ── Intro card ── */
+  .intro-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem 1.75rem; margin-bottom: 2.5rem; box-shadow: var(--shadow); display: flex; gap: 1rem; align-items: flex-start; }
+  .intro-card__icon { flex-shrink: 0; width: 44px; height: 44px; background: rgba(31,77,58,.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--green); }
+  .intro-card__text p { font-size: .9375rem; color: var(--muted); line-height: 1.65; }
+  .intro-card__text strong { color: var(--text); }
+
+  /* ── Section ── */
+  .rule-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 1.25rem; overflow: hidden; box-shadow: var(--shadow); }
+  .rule-section__header { display: flex; align-items: center; gap: .85rem; padding: 1.1rem 1.5rem; background: var(--bg-alt); border-bottom: 1px solid var(--border); }
+  .rule-section__num { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--green); color: #fff; font-size: .75rem; font-weight: 700; flex-shrink: 0; }
+  .rule-section__title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 600; color: var(--green); }
+  .rule-section__body { padding: 1.25rem 1.5rem; }
+  .rule-section__body ul { list-style: none; display: flex; flex-direction: column; gap: .55rem; }
+  .rule-section__body ul li { display: flex; align-items: flex-start; gap: .6rem; font-size: .9375rem; color: var(--text); line-height: 1.6; }
+  .rule-section__body ul li::before { content: ''; display: block; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); margin-top: .55rem; flex-shrink: 0; }
+  .rule-section__body p { font-size: .9375rem; color: var(--text); line-height: 1.65; margin-top: .5rem; }
+  .rule-section__body p:first-child { margin-top: 0; }
+
+  /* ── Alert rule ── */
+  .rule-alert { background: rgba(197,48,48,.06); border-left: 3px solid #c53030; border-radius: 0 8px 8px 0; padding: .65rem 1rem; margin-top: .75rem; font-size: .875rem; color: #c53030; font-weight: 500; line-height: 1.5; }
+  .rule-note { background: rgba(200,155,60,.1); border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0; padding: .65rem 1rem; margin-top: .75rem; font-size: .875rem; color: #7a5a1a; line-height: 1.5; }
+
+  /* ── Host card ── */
+  .host-card { background: var(--green); border-radius: var(--radius); padding: 1.75rem; margin-top: 2.5rem; text-align: center; }
+  .host-card__title { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: #F8F5F0; margin-bottom: .4rem; }
+  .host-card__sub { font-size: .875rem; color: rgba(248,245,240,.75); margin-bottom: 1.25rem; }
+  .host-card__btns { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+  .btn-wa { display: inline-flex; align-items: center; gap: .5rem; background: #25D366; color: #fff; font-weight: 600; font-size: .9rem; padding: .7rem 1.4rem; border-radius: 999px; text-decoration: none; transition: background .2s; }
+  .btn-wa:hover { background: #1ebe5a; }
+  .btn-tel { display: inline-flex; align-items: center; gap: .5rem; background: rgba(255,255,255,.12); color: #F8F5F0; font-weight: 600; font-size: .9rem; padding: .7rem 1.4rem; border-radius: 999px; text-decoration: none; border: 1px solid rgba(255,255,255,.25); transition: background .2s; }
+  .btn-tel:hover { background: rgba(255,255,255,.2); }
+
+  /* ── Footer ── */
+  .page-footer { text-align: center; padding: 1.5rem; font-size: .8125rem; color: var(--muted); border-top: 1px solid var(--border); }
+
+  @media (max-width: 600px) {
+    .rule-section__body { padding: 1rem 1.1rem; }
+    .rule-section__header { padding: .9rem 1.1rem; }
+    .intro-card { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="index.html" class="site-header__logo" aria-label="Quiet Corners of Australia home">
+    <img src="assets/icons/qca-logo.svg" alt="" width="40" height="36">
+    <span class="site-header__name">Quiet Corners<span>of Australia</span></span>
+  </a>
+  <a href="index.html" class="site-header__back">← Back to website</a>
+</header>
+
+<div class="hero">
+  <span class="hero__label">Woody House By QCOA</span>
+  <h1 class="hero__title">House Rules</h1>
+  <p class="hero__sub">Please read carefully before your stay. These rules ensure a comfortable, respectful experience for all guests.</p>
+  <span class="hero__address">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-4.5 7-11a7 7 0 10-14 0c0 6.5 7 11 7 11z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
+    46 Rodwell Road, Woodchester SA 5255
+  </span>
+</div>
+
+<main class="wrap">
+
+  <div class="intro-card">
+    <div class="intro-card__icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="1.5"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="intro-card__text">
+      <p><strong>Welcome to Quiet Corners of Australia.</strong> This is a shared accommodation property. Guests occupy private furnished bedrooms and share the kitchen, lounge, bathrooms, and outdoor areas. Your cooperation with these house rules ensures a peaceful, safe, and enjoyable stay for everyone.</p>
+    </div>
+  </div>
+
+  <!-- 1 -->
+  <section class="rule-section">
+    <div class="rule-section__header">
+      <span class="rule-section__num">1</span>
+      <h2 class="rule-section__title">Respect for Other Guests</h2>
+    </div>
+    <div class="rule-section__body">
+      <ul>
+        <li>Treat all guests and the host with courtesy and respect at all times.</li>
+        <li>Be mindful of noise levels, especially in shared spaces — kitchen, lounge, bathrooms, and hallways.</li>
+        <li>Do not enter another guest's bedroom without invitation.</li>
+        <li>Shared spaces should be left clean and tidy after use.</li>
+        <li>Disputes between guests must be resolved respectfully. Contact the host if assistance is needed.</li>
+        <li>Racial, religious, or personal harassment of any kind will result in immediate termination of stay without refund.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="rule-section">
+    <div class="rule-section__header">
+      <span class="rule-section__num">2</span>
+      <h2 class="rule-section__title">Pet Rules</h2>
+    </div>
+    <div class="rule-section__body">
+      <ul>
+        <li>Pets are <strong>NOT permitted inside the house</strong> at any time.</li>
+        <li>Guest pets may only be accommodated by <strong>prior written arrangement</strong> with the host.</li>
+        <li>The property has <strong>3 resident outdoor dogs</strong> — guest pets must be compatible and introduced carefully.</li>
+        <li>Approved guest pets are restricted to designated outside areas only.</li>
+        <li>Pet owners are fully responsible for their animal's behaviour and any damage caused.</li>
+        <li>A pet fee applies to all stays involving guest pets.</li>
+        <li>Any pet found inside the house will result in immediate termination of stay.</li>
+      </ul>
+      <div class="rule-alert">Bringing a pet without prior approval is a breach of house rules and grounds for immediate eviction.</div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="rule-section">
+    <div class="rule-section__header">
+      <span class="rule-section__num">3</span>
+      <h2 class="rule-section__title">Events &amp; Gatherings</h2>
+    </div>
+    <div class="rule-section__body">
+      <ul>
+        <li>No parties, events, or large gatherings are permitted on the property.</li>
+        <li>Guests may have one visitor at a time, with prior approval from the host.</li>
+        <li>Visitors must not stay overnight unless booked and paid as an additional guest.</li>
+        <li>The maximum occupancy for each room must not be exceeded at any time.</li>
+      </ul>
+      <div class="rule-alert">Unapproved gatherings will result in immediate eviction and forfeiture of any remaining stay amount.</div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="rule-section">
+    <div class="rule-section__header">
+      <span class="rule-section__num">4</span>
+      <h2 class="rule-section__title">Smoking &amp; Vaping</h2>
+    </div>
+    <div class="rule-section__body">
+      <ul>
+        <li>Smoking and vaping are <strong>strictly prohibited inside the house</strong> and on all covered outdoor areas.</li>
+        <li>Smoking is permitted only in the designated outdoor open-air areas, well away from windows and doors.</li>
+        <li>Cigarette butts must be disposed of in the receptacles provided — never on the ground or in gardens.</li>
+        <li>Any evidence of indoor smoking will incur a deep-cleaning fee charged to the guest.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="rule-section">
+    <div class="rule-section__header">
+      <span class="rule-section__num">5</span>
+      <h2 class="rule-section__title">Quiet Hours</h2>
+    </div>
+    <div class="rule-section__body">
+      <ul>
+        <li><strong>Quiet hours: 10:00 PM — 7:00 AM daily.</strong></li>
+        <li>During quiet hours: no loud music, TV, phone calls, or disruptive noise inside or outside the house.</li>
+        <li>Use headphones when watching content late at night.</li>
+        <li>Guests arriving or departing late must do so quietly.</li>
+        <li>Outside of quiet hours, reasonable noise is acceptable — please remain considerate of others.</li>
+      </ul>
+      <div class="rule-note">Healthcare workers and shift workers are common guests. Please be especially mindful of those sleeping during the day.</div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="rule-section">
+    <div class="rule-section__header">
+      <span class="rule-section__num">6</span>
+      <h2 class="rule-section__title">Photography &amp; Filming</h2>
+    </div>
+    <div class="rule-section__body">
+      <ul>
+        <li>Do not photograph or film other guests without their explicit consent.</li>
+        <li>Photography of the property for personal or social media use is permitted.</li>
+        <li>Commercial photography or filming requires written permission from the host.</li>
+        <li>Do not share images or content that identify other guests without their consent.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="rule-section">
+    <div class="rule-section__header">
+      <span class="rule-section__num">7</span>
+      <h2 class="rule-section__title">Room Occupancy</h2>
+    </div>
+    <div class="rule-section__body">
+      <ul>
+        <li><strong>Single Room:</strong> Maximum 1 guest. No exceptions.</li>
+        <li><strong>Double Room A:</strong> Maximum 2 guests (queen bed).</li>
+        <li><strong>Double Room B:</strong> Maximum 2 guests (queen bed).</li>
+        <li>Only the registered guest(s) may sleep in the booked room.</li>
+        <li>Guests must not move furniture between rooms or rearrange shared spaces.</li>
+        <li>Each guest is responsible for keeping their private room clean and tidy.</li>
+      </ul>
+      <div class="rule-note">Room names on this website match exactly those listed on Airbnb, Booking.com, Agoda and VRBO — Single Room | Double Room A | Double Room B | Woody House By QCOA.</div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="rule-section">
+    <div class="rule-section__header">
+      <span class="rule-section__num">8</span>
+      <h2 class="rule-section__title">Bathroom &amp; Toilet Use</h2>
+    </div>
+    <div class="rule-section__body">
+      <ul>
+        <li>Bathrooms are shared between all guests — please be considerate of waiting times.</li>
+        <li>Leave the bathroom clean after every use. Wipe down surfaces, hang towels, and remove personal items.</li>
+        <li>Only flush toilet paper — no wet wipes, sanitary products, or other items.</li>
+        <li>Report any plumbing issues or blockages to the host immediately.</li>
+        <li>Shower time should be kept reasonable during peak morning periods.</li>
+        <li>Long hair: please use a drain catcher and remove hair after showering.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="rule-section">
+    <div class="rule-section__header">
+      <span class="rule-section__num">9</span>
+      <h2 class="rule-section__title">Water Use</h2>
+    </div>
+    <div class="rule-section__body">
+      <ul>
+        <li>The property uses tank water — please be conservative with water use.</li>
+        <li>Do not leave taps running unnecessarily.</li>
+        <li>Report any leaks or dripping taps to the host promptly.</li>
+        <li>Water usage is included in your stay — please don't waste it.</li>
+      </ul>
+      <div class="rule-note">Woodchester is a rural area. Tank water conservation is important for the entire property.</div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="rule-section">
+    <div class="rule-section__header">
+      <span class="rule-section__num">10</span>
+      <h2 class="rule-section__title">Laundry Use</h2>
+    </div>
+    <div class="rule-section__body">
+      <ul>
+        <li>Laundry facilities are available for guest use — please check with the host for access.</li>
+        <li>Do not leave laundry in machines overnight or block others from using them.</li>
+        <li>Remove your laundry promptly when finished.</li>
+        <li>Use only the provided or recommended detergent in the correct amounts.</li>
+        <li>Any damage to laundry equipment caused by misuse will be charged to the guest.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section class="rule-section">
+    <div class="rule-section__header">
+      <span class="rule-section__num">11</span>
+      <h2 class="rule-section__title">TV &amp; Wi-Fi Use</h2>
+    </div>
+    <div class="rule-section__body">
+      <ul>
+        <li>Wi-Fi is included in all stays — for personal use only, not commercial or business redistribution.</li>
+        <li>Do not share the Wi-Fi password with non-guests.</li>
+        <li>The shared TV and streaming services (Netflix, Prime Video, SBS) are for all guests to share.</li>
+        <li>Please do not change or save passwords on shared streaming accounts.</li>
+        <li>Volume on shared TV must respect quiet hours (off or very low after 10:00 PM).</li>
+        <li>Refer to the <a href="manual.html">TV &amp; Wi-Fi House Manual</a> for setup instructions and troubleshooting.</li>
+      </ul>
+      <p style="margin-top:.75rem;font-size:.875rem;background:var(--bg-alt);padding:.65rem 1rem;border-radius:8px;">
+        <strong>Wi-Fi Network:</strong> Activ8me-18EAE3 &nbsp;|&nbsp; <strong>Password:</strong> 1BBFDD65
+      </p>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section class="rule-section">
+    <div class="rule-section__header">
+      <span class="rule-section__num">12</span>
+      <h2 class="rule-section__title">Fault Reporting</h2>
+    </div>
+    <div class="rule-section__body">
+      <ul>
+        <li>Report any faults, damage, or maintenance issues to the host as soon as they are noticed.</li>
+        <li>Do not attempt to repair appliances, plumbing, or electrical faults yourself.</li>
+        <li>If something was damaged accidentally, please be honest and notify the host immediately — this is always appreciated and handled fairly.</li>
+        <li>Unreported damage discovered after checkout may be charged to the guest.</li>
+        <li>In case of emergency (fire, gas leak, medical), call <strong>000</strong> first, then contact the host.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 13 -->
+  <section class="rule-section">
+    <div class="rule-section__header">
+      <span class="rule-section__num">13</span>
+      <h2 class="rule-section__title">Host Contact</h2>
+    </div>
+    <div class="rule-section__body">
+      <ul>
+        <li>Your host is <strong>Anoop</strong> — available via WhatsApp or phone during reasonable hours.</li>
+        <li>For non-urgent matters, WhatsApp is preferred.</li>
+        <li>For urgent issues (safety, security, emergency maintenance), call directly on <strong>0402 745 853</strong>.</li>
+        <li>The host aims to respond to all messages within a few hours.</li>
+        <li>Please do not contact the host for issues that can wait until the next day, outside of quiet hours.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="host-card">
+    <h2 class="host-card__title">Questions? Contact Anoop</h2>
+    <p class="host-card__sub">Your host at Quiet Corners of Australia — Woody House By QCOA</p>
+    <div class="host-card__btns">
+      <a href="https://wa.me/61402745853?text=Hi%20Anoop%2C%20I%20have%20a%20question%20about%20my%20stay." class="btn-wa" target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp Anoop
+      </a>
+      <a href="tel:+61402745853" class="btn-tel">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke="currentColor" stroke-width="1.5"/></svg>
+        Call 0402 745 853
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<footer class="page-footer">
+  <p>&copy; <span id="yr"></span> Quiet Corners of Australia &nbsp;&middot;&nbsp; <a href="index.html">Back to website</a> &nbsp;&middot;&nbsp; <a href="manual.html">TV &amp; Wi-Fi Guide</a></p>
+</footer>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -144,11 +144,21 @@ function runQuery(store, sql, params, mode) {
     const key = params[params.length - 1];
     const inv = store.inventory.find(function (i) { return i.key === key; });
     if (inv) {
-      if (params[0] != null) inv.nightly_price = params[0];
-      if (params[1] != null) inv.byo_discount = params[1];
-      if (params[2] != null) inv.short_weekly = params[2];
-      if (params[3] != null) inv.long_weekly = params[3];
-      if (params[4] != null) inv.vlong_weekly = params[4];
+      if (params[0]  != null) inv.nightly_price    = params[0];
+      if (params[1]  != null) inv.byo_discount      = params[1];
+      if (params[2]  != null) inv.short_weekly      = params[2];
+      if (params[3]  != null) inv.long_weekly       = params[3];
+      if (params[4]  != null) inv.vlong_weekly      = params[4];
+      if (params[5]  != null) inv.nightly_price_2   = params[5];
+      if (params[6]  != null) inv.base_weekly_2     = params[6];
+      if (params[7]  != null) inv.short_weekly_2    = params[7];
+      if (params[8]  != null) inv.long_weekly_2     = params[8];
+      if (params[9]  != null) inv.vlong_weekly_2    = params[9];
+      if (params[10] != null) inv.cleaning_fee      = params[10];
+      if (params[11] != null) inv.linen_fee         = params[11];
+      if (params[12] != null) inv.pet_fee           = params[12];
+      if (params[13] != null) inv.min_stay          = params[13];
+      if (params[14] != null) inv.max_stay          = params[14];
       inv.updated_at = new Date().toISOString();
     }
     return { changes: 1 };
@@ -219,23 +229,44 @@ function initDb(db) {
   if (store.inventory.length === 0) {
     store.inventory = [
       {
-        id: 1, key: 'single', name: 'Single Room',
+        id: 1, key: 'single',
+        name: 'Single Room',
+        ota_name: 'Single Room | Woody House By QCOA',
+        max_guests: 1,
         nightly_price: 100, byo_discount: 25, base_weekly: 700,
         short_weekly: 420, long_weekly: 350, vlong_weekly: 280,
+        nightly_price_2: null, base_weekly_2: null,
+        short_weekly_2: null, long_weekly_2: null, vlong_weekly_2: null,
+        cleaning_fee: 0, linen_fee: 0, pet_fee: 30,
+        min_stay: 1, max_stay: 90,
         ical_url: 'https://www.airbnb.com.au/calendar/ical/1710639122589263458.ics?t=5f65b7a8e7994a4d9d25376d5c45e7fb',
         updated_at: new Date().toISOString()
       },
       {
-        id: 2, key: 'double_a', name: 'Double Room A',
+        id: 2, key: 'double_a',
+        name: 'Double Room A',
+        ota_name: 'Double Room A | Woody House By QCOA',
+        max_guests: 2,
         nightly_price: 120, byo_discount: 35, base_weekly: 840,
         short_weekly: 504, long_weekly: 420, vlong_weekly: 336,
+        nightly_price_2: 160, base_weekly_2: 1120,
+        short_weekly_2: 672, long_weekly_2: 560, vlong_weekly_2: 448,
+        cleaning_fee: 0, linen_fee: 0, pet_fee: 30,
+        min_stay: 1, max_stay: 90,
         ical_url: 'https://www.airbnb.com.au/calendar/ical/1710684737054424829.ics?t=f509531f49014ad69384420036154e20',
         updated_at: new Date().toISOString()
       },
       {
-        id: 3, key: 'double_b', name: 'Double Room B',
-        nightly_price: 160, byo_discount: 35, base_weekly: 1120,
-        short_weekly: 672, long_weekly: 560, vlong_weekly: 448,
+        id: 3, key: 'double_b',
+        name: 'Double Room B',
+        ota_name: 'Double Room B | Woody House By QCOA',
+        max_guests: 2,
+        nightly_price: 120, byo_discount: 35, base_weekly: 840,
+        short_weekly: 504, long_weekly: 420, vlong_weekly: 336,
+        nightly_price_2: 160, base_weekly_2: 1120,
+        short_weekly_2: 672, long_weekly_2: 560, vlong_weekly_2: 448,
+        cleaning_fee: 0, linen_fee: 0, pet_fee: 30,
+        min_stay: 1, max_stay: 90,
         ical_url: 'https://www.airbnb.com.au/calendar/ical/1710687048646784613.ics?t=1332e77875754e418bf7b78c05d20604',
         updated_at: new Date().toISOString()
       }
@@ -255,21 +286,49 @@ function initDb(db) {
 
   if (!store._seq) store._seq = { calendar_blocks: 0, sync_logs: 0, admin_users: 1 };
 
-  var priceDefaults = { single: 100, double_a: 120, double_b: 160 };
+  var priceDefaults = { single: 100, double_a: 120, double_b: 120 };
   var weeklyDefaults = {
-    single:   { base: 700, short: 420, long: 350, vlong: 280, byo: 25 },
-    double_a: { base: 840, short: 504, long: 420, vlong: 336, byo: 35 },
-    double_b: { base: 1120, short: 672, long: 560, vlong: 448, byo: 35 }
+    single:   { base: 700,  short: 420, long: 350, vlong: 280, byo: 25,
+                base2: null, short2: null, long2: null, vlong2: null, nightly2: null,
+                cleaning: 0, linen: 0, pet: 30, min_stay: 1, max_stay: 90,
+                max_guests: 1 },
+    double_a: { base: 840,  short: 504, long: 420, vlong: 336, byo: 35,
+                base2: 1120, short2: 672, long2: 560, vlong2: 448, nightly2: 160,
+                cleaning: 0, linen: 0, pet: 30, min_stay: 1, max_stay: 90,
+                max_guests: 2 },
+    double_b: { base: 840,  short: 504, long: 420, vlong: 336, byo: 35,
+                base2: 1120, short2: 672, long2: 560, vlong2: 448, nightly2: 160,
+                cleaning: 0, linen: 0, pet: 30, min_stay: 1, max_stay: 90,
+                max_guests: 2 }
   };
+
+  var otaNames = {
+    single:   'Single Room | Woody House By QCOA',
+    double_a: 'Double Room A | Woody House By QCOA',
+    double_b: 'Double Room B | Woody House By QCOA'
+  };
+
   store.inventory.forEach(function (inv) {
     var defs = weeklyDefaults[inv.key];
     if (typeof inv.nightly_price !== 'number') inv.nightly_price = priceDefaults[inv.key] || 100;
+    if (!inv.ota_name) inv.ota_name = otaNames[inv.key] || inv.name;
     if (defs) {
-      if (typeof inv.byo_discount !== 'number') inv.byo_discount = defs.byo;
-      if (typeof inv.base_weekly !== 'number') inv.base_weekly = defs.base;
-      if (typeof inv.short_weekly !== 'number') inv.short_weekly = defs.short;
-      if (typeof inv.long_weekly !== 'number') inv.long_weekly = defs.long;
-      if (typeof inv.vlong_weekly !== 'number') inv.vlong_weekly = defs.vlong;
+      if (typeof inv.byo_discount  !== 'number') inv.byo_discount  = defs.byo;
+      if (typeof inv.base_weekly   !== 'number') inv.base_weekly   = defs.base;
+      if (typeof inv.short_weekly  !== 'number') inv.short_weekly  = defs.short;
+      if (typeof inv.long_weekly   !== 'number') inv.long_weekly   = defs.long;
+      if (typeof inv.vlong_weekly  !== 'number') inv.vlong_weekly  = defs.vlong;
+      if (typeof inv.nightly_price_2 === 'undefined') inv.nightly_price_2 = defs.nightly2;
+      if (typeof inv.base_weekly_2   === 'undefined') inv.base_weekly_2   = defs.base2;
+      if (typeof inv.short_weekly_2  === 'undefined') inv.short_weekly_2  = defs.short2;
+      if (typeof inv.long_weekly_2   === 'undefined') inv.long_weekly_2   = defs.long2;
+      if (typeof inv.vlong_weekly_2  === 'undefined') inv.vlong_weekly_2  = defs.vlong2;
+      if (typeof inv.cleaning_fee !== 'number') inv.cleaning_fee = defs.cleaning;
+      if (typeof inv.linen_fee    !== 'number') inv.linen_fee    = defs.linen;
+      if (typeof inv.pet_fee      !== 'number') inv.pet_fee      = defs.pet;
+      if (typeof inv.min_stay     !== 'number') inv.min_stay     = defs.min_stay;
+      if (typeof inv.max_stay     !== 'number') inv.max_stay     = defs.max_stay;
+      if (typeof inv.max_guests   !== 'number') inv.max_guests   = defs.max_guests;
     }
   });
 

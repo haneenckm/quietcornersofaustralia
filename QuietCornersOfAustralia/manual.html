@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="House Manual: TV, Wi-Fi & Internet — Quiet Corners of Australia, Woodchester SA.">
+<title>TV &amp; Wi-Fi Guide | Quiet Corners of Australia</title>
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green:   #1F4D3A;
+    --green-dk:#163A2C;
+    --gold:    #C89B3C;
+    --bg:      #F8F5F0;
+    --bg-alt:  #F0EBE3;
+    --surface: #FFFFFF;
+    --text:    #1A2420;
+    --muted:   #5C5C5C;
+    --border:  #E5DFD4;
+    --radius:  14px;
+    --shadow:  0 4px 24px rgba(31,77,58,.08);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  a { color: var(--green); } a:hover { color: var(--green-dk); }
+  .site-header { background: var(--green); padding: 1.25rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .site-header__logo { display: flex; align-items: center; gap: .75rem; text-decoration: none; }
+  .site-header__logo img { width: 40px; height: auto; filter: brightness(0) invert(1); }
+  .site-header__name { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: #F8F5F0; line-height: 1.2; }
+  .site-header__name span { display: block; font-family: Inter, sans-serif; font-size: .65rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgba(248,245,240,.7); }
+  .site-header__back { font-size: .8125rem; font-weight: 600; color: rgba(248,245,240,.85); text-decoration: none; padding: .45rem .9rem; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; transition: background .2s; }
+  .site-header__back:hover { background: rgba(255,255,255,.12); color: #fff; }
+  .hero { background: linear-gradient(135deg, #163A2C 0%, #0e2418 100%); padding: 3rem 1.5rem 2.5rem; text-align: center; }
+  .hero__label { display: inline-block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .18em; color: var(--gold); margin-bottom: .75rem; }
+  .hero__title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 5vw, 2.75rem); color: #F8F5F0; margin-bottom: .75rem; }
+  .hero__sub { font-size: .9375rem; color: rgba(248,245,240,.75); max-width: 500px; margin: 0 auto; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+</style>
+<style>
+  /* ── Cards ── */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 1.25rem; overflow: hidden; box-shadow: var(--shadow); }
+  .card__header { display: flex; align-items: center; gap: .85rem; padding: 1.1rem 1.5rem; background: var(--bg-alt); border-bottom: 1px solid var(--border); }
+  .card__icon { width: 36px; height: 36px; border-radius: 50%; background: var(--green); color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .card__title { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--green); }
+  .card__body { padding: 1.25rem 1.5rem; }
+
+  /* ── WiFi credential box ── */
+  .wifi-box { background: var(--green); border-radius: var(--radius); padding: 1.75rem; margin-bottom: 1.5rem; text-align: center; }
+  .wifi-box__label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; color: rgba(248,245,240,.65); margin-bottom: .5rem; }
+  .wifi-box__value { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 4vw, 2.2rem); color: #F8F5F0; letter-spacing: .04em; margin-bottom: 1.25rem; }
+  .wifi-credentials { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 480px; margin: 0 auto; }
+  .wifi-cred { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 10px; padding: 1rem; }
+  .wifi-cred__lbl { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; color: rgba(248,245,240,.6); margin-bottom: .35rem; }
+  .wifi-cred__val { font-size: 1.15rem; font-weight: 700; color: #F8F5F0; letter-spacing: .06em; font-family: monospace; }
+
+  /* ── Steps ── */
+  .steps { display: flex; flex-direction: column; gap: .6rem; }
+  .step { display: flex; align-items: flex-start; gap: .85rem; }
+  .step__num { width: 26px; height: 26px; border-radius: 50%; background: var(--green); color: #fff; font-size: .75rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: .1rem; }
+  .step__text { font-size: .9375rem; color: var(--text); line-height: 1.6; padding-top: .05rem; }
+  .step__text strong { color: var(--green); }
+
+  /* ── Streaming pills ── */
+  .streaming-grid { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1.25rem; }
+  .stream-pill { display: flex; align-items: center; gap: .5rem; padding: .65rem 1.1rem; border-radius: 999px; font-size: .875rem; font-weight: 600; border: 1.5px solid; }
+  .stream-pill--netflix { background: rgba(229,9,20,.08); border-color: #E50914; color: #c00; }
+  .stream-pill--prime   { background: rgba(0,168,225,.08); border-color: #00A8E1; color: #0077aa; }
+  .stream-pill--sbs     { background: rgba(31,77,58,.08);  border-color: var(--green); color: var(--green); }
+
+  /* ── Note / alert ── */
+  .note { background: rgba(200,155,60,.1); border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0; padding: .65rem 1rem; font-size: .875rem; color: #7a5a1a; line-height: 1.55; margin-top: .85rem; }
+  .alert { background: rgba(197,48,48,.06); border-left: 3px solid #c53030; border-radius: 0 8px 8px 0; padding: .65rem 1rem; font-size: .875rem; color: #c53030; font-weight: 500; line-height: 1.5; margin-top: .85rem; }
+
+  /* ── Troubleshoot table ── */
+  .trouble-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  .trouble-table th { background: var(--bg-alt); padding: .65rem 1rem; text-align: left; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 1px solid var(--border); }
+  .trouble-table td { padding: .75rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.55; }
+  .trouble-table tr:last-child td { border-bottom: none; }
+  .trouble-table td:first-child { font-weight: 600; color: var(--text); width: 38%; }
+  .trouble-table td:last-child { color: var(--muted); }
+
+  /* ── Host card ── */
+  .host-card { background: var(--green); border-radius: var(--radius); padding: 1.75rem; margin-top: 2rem; text-align: center; }
+  .host-card__title { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: #F8F5F0; margin-bottom: .35rem; }
+  .host-card__sub { font-size: .875rem; color: rgba(248,245,240,.75); margin-bottom: 1.25rem; }
+  .host-card__btns { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+  .btn-wa  { display: inline-flex; align-items: center; gap: .5rem; background: #25D366; color: #fff; font-weight: 600; font-size: .875rem; padding: .7rem 1.4rem; border-radius: 999px; text-decoration: none; transition: background .2s; }
+  .btn-wa:hover { background: #1ebe5a; }
+  .btn-tel { display: inline-flex; align-items: center; gap: .5rem; background: rgba(255,255,255,.12); color: #F8F5F0; font-weight: 600; font-size: .875rem; padding: .7rem 1.4rem; border-radius: 999px; text-decoration: none; border: 1px solid rgba(255,255,255,.25); }
+  .btn-tel:hover { background: rgba(255,255,255,.2); }
+
+  .page-footer { text-align: center; padding: 1.5rem; font-size: .8125rem; color: var(--muted); border-top: 1px solid var(--border); }
+
+  @media (max-width: 600px) {
+    .wifi-credentials { grid-template-columns: 1fr; }
+    .card__body { padding: 1rem 1.1rem; }
+    .card__header { padding: .9rem 1.1rem; }
+    .trouble-table td:first-child { width: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="index.html" class="site-header__logo" aria-label="Quiet Corners of Australia home">
+    <img src="assets/icons/qca-logo.svg" alt="" width="40" height="36">
+    <span class="site-header__name">Quiet Corners<span>of Australia</span></span>
+  </a>
+  <a href="index.html" class="site-header__back">← Back to website</a>
+</header>
+
+<div class="hero">
+  <span class="hero__label">House Manual — Woody House By QCOA</span>
+  <h1 class="hero__title">TV, Wi-Fi &amp; Internet Guide</h1>
+  <p class="hero__sub">Everything you need to get connected and enjoy your stay at 46 Rodwell Road, Woodchester SA 5255.</p>
+</div>
+
+<main class="wrap">
+
+  <!-- ── 1. Wi-Fi Credentials ── -->
+  <div class="wifi-box" role="region" aria-label="Wi-Fi credentials">
+    <p class="wifi-box__label">Connect to Wi-Fi</p>
+    <p class="wifi-box__value">Activ8me-18EAE3</p>
+    <div class="wifi-credentials">
+      <div class="wifi-cred">
+        <div class="wifi-cred__lbl">Network Name (SSID)</div>
+        <div class="wifi-cred__val">Activ8me-18EAE3</div>
+      </div>
+      <div class="wifi-cred">
+        <div class="wifi-cred__lbl">Password</div>
+        <div class="wifi-cred__val">1BBFDD65</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 2. Internet Instructions ── -->
+  <section class="card">
+    <div class="card__header">
+      <span class="card__icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M2 12h20M12 2c-2.5 3-4 6.5-4 10s1.5 7 4 10M12 2c2.5 3 4 6.5 4 10s-1.5 7-4 10" stroke="currentColor" stroke-width="1.5"/></svg>
+      </span>
+      <h2 class="card__title">Connecting to the Internet</h2>
+    </div>
+    <div class="card__body">
+      <div class="steps">
+        <div class="step"><span class="step__num">1</span><p class="step__text">Open <strong>Wi-Fi Settings</strong> on your phone, tablet, or laptop.</p></div>
+        <div class="step"><span class="step__num">2</span><p class="step__text">Select the network: <strong>Activ8me-18EAE3</strong></p></div>
+        <div class="step"><span class="step__num">3</span><p class="step__text">Enter the password: <strong>1BBFDD65</strong> (case-sensitive — all uppercase)</p></div>
+        <div class="step"><span class="step__num">4</span><p class="step__text">Your device should connect automatically. If asked to accept terms, tap <strong>Accept</strong>.</p></div>
+        <div class="step"><span class="step__num">5</span><p class="step__text">If you see "Connected, no internet" wait 30 seconds and try again — the router may be reconnecting.</p></div>
+      </div>
+      <div class="note">Wi-Fi is for personal use only. Please do not share the password with people outside the property. Streaming in HD is fine — just be considerate of other guests also using the connection.</div>
+    </div>
+  </section>
+
+  <!-- ── 3. TV Instructions ── -->
+  <section class="card">
+    <div class="card__header">
+      <span class="card__icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 20h8M12 18v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </span>
+      <h2 class="card__title">Using the Shared TV</h2>
+    </div>
+    <div class="card__body">
+      <div class="steps">
+        <div class="step"><span class="step__num">1</span><p class="step__text">Press the <strong>Power</strong> button on the remote or the TV itself to turn it on.</p></div>
+        <div class="step"><span class="step__num">2</span><p class="step__text">If the TV shows a blank or blue screen, press the <strong>Source / Input</strong> button and select <strong>HDMI 1</strong> or <strong>Smart TV</strong>.</p></div>
+        <div class="step"><span class="step__num">3</span><p class="step__text">Use the <strong>Home</strong> button on the remote to access the main Smart TV menu.</p></div>
+        <div class="step"><span class="step__num">4</span><p class="step__text">Navigate to your preferred streaming app using the directional arrows and press <strong>OK / Select</strong>.</p></div>
+        <div class="step"><span class="step__num">5</span><p class="step__text">When finished, please <strong>sign out of any personal accounts</strong> you logged into.</p></div>
+        <div class="step"><span class="step__num">6</span><p class="step__text">Turn the TV off with the remote when you leave the shared lounge.</p></div>
+      </div>
+      <div class="alert">Do not change the TV's Wi-Fi, language, or accessibility settings. Do not save your personal streaming passwords on the shared TV.</div>
+    </div>
+  </section>
+
+  <!-- ── 4. Streaming Services ── -->
+  <section class="card">
+    <div class="card__header">
+      <span class="card__icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><polygon points="5 3 19 12 5 21 5 3" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </span>
+      <h2 class="card__title">Available Streaming Services</h2>
+    </div>
+    <div class="card__body">
+      <div class="streaming-grid">
+        <span class="stream-pill stream-pill--netflix">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#E50914"><rect width="24" height="24" rx="3"/><text x="3" y="18" font-size="14" font-weight="bold" fill="white" font-family="Arial">N</text></svg>
+          Netflix
+        </span>
+        <span class="stream-pill stream-pill--prime">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#00A8E1"><rect width="24" height="24" rx="3"/></svg>
+          Prime Video
+        </span>
+        <span class="stream-pill stream-pill--sbs">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="3" fill="#1F4D3A"/></svg>
+          SBS On Demand
+        </span>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="step__num">1</span><p class="step__text"><strong>Netflix:</strong> Select the Netflix app from the TV home screen. A shared house account is available — do not change the profile settings or password.</p></div>
+        <div class="step"><span class="step__num">2</span><p class="step__text"><strong>Prime Video:</strong> Select Prime Video from the TV home screen. Use the house account provided — do not change the password or add purchases.</p></div>
+        <div class="step"><span class="step__num">3</span><p class="step__text"><strong>SBS On Demand:</strong> Available free via the SBS app. No login required for most content.</p></div>
+        <div class="step"><span class="step__num">4</span><p class="step__text">You may also <strong>cast</strong> content from your own phone to the TV using the screen cast / Chromecast feature if available on your device.</p></div>
+      </div>
+      <div class="note">Please use the guest profile on shared accounts. Do not make purchases, change subscription plans, or alter account settings on any shared streaming service.</div>
+    </div>
+  </section>
+
+  <!-- ── 5. Quiet Hours ── -->
+  <section class="card">
+    <div class="card__header">
+      <span class="card__icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </span>
+      <h2 class="card__title">Quiet Hours — TV &amp; Sound</h2>
+    </div>
+    <div class="card__body">
+      <p style="font-size:1.05rem;font-weight:700;color:var(--green);margin-bottom:.85rem;">Quiet Hours: 10:00 PM — 7:00 AM daily</p>
+      <div class="steps">
+        <div class="step"><span class="step__num">1</span><p class="step__text">After <strong>10:00 PM</strong>, the shared TV must be turned off or kept at very low volume.</p></div>
+        <div class="step"><span class="step__num">2</span><p class="step__text">Use <strong>headphones or earbuds</strong> when watching content in your room after quiet hours.</p></div>
+        <div class="step"><span class="step__num">3</span><p class="step__text">Phone calls and video calls in shared areas should be finished by 10:00 PM.</p></div>
+        <div class="step"><span class="step__num">4</span><p class="step__text">Music via Bluetooth speakers is not permitted after 9:30 PM in any shared area.</p></div>
+      </div>
+      <div class="note">Many guests are healthcare workers doing shift work. Please be especially considerate of those who may be sleeping during daylight hours too.</div>
+    </div>
+  </section>
+
+  <!-- ── 6. Troubleshooting ── -->
+  <section class="card">
+    <div class="card__header">
+      <span class="card__icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <h2 class="card__title">Troubleshooting Guide</h2>
+    </div>
+    <div class="card__body">
+      <table class="trouble-table">
+        <thead>
+          <tr><th>Problem</th><th>Solution</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Can't find Wi-Fi network</td>
+            <td>Make sure Wi-Fi is enabled on your device. The router may need a restart — unplug it for 30 seconds and plug back in. Network name: <strong>Activ8me-18EAE3</strong>.</td>
+          </tr>
+          <tr>
+            <td>Wrong Wi-Fi password</td>
+            <td>Password is <strong>1BBFDD65</strong> — all uppercase, no spaces. Check you haven't accidentally added a space at the start or end.</td>
+          </tr>
+          <tr>
+            <td>Connected to Wi-Fi but no internet</td>
+            <td>Wait 60 seconds — the connection may be re-establishing. If still no internet after 2 minutes, restart the router (unplug, wait 30 sec, plug in again).</td>
+          </tr>
+          <tr>
+            <td>Slow internet speed</td>
+            <td>This is shared rural broadband. Avoid downloading large files during peak hours (6 PM – 10 PM). Pause any automatic updates on your devices.</td>
+          </tr>
+          <tr>
+            <td>TV won't turn on</td>
+            <td>Check the power lead is plugged in. Try the power button on the TV itself (not just the remote). Replace remote batteries if needed.</td>
+          </tr>
+          <tr>
+            <td>TV shows blue or black screen</td>
+            <td>Press the <strong>Source / Input</strong> button on the remote and select the correct input (Smart TV or HDMI 1).</td>
+          </tr>
+          <tr>
+            <td>Streaming app won't load</td>
+            <td>Check the Wi-Fi is connected. Close the app and reopen it. If the Smart TV is slow, press the Home button, wait 10 seconds, then relaunch the app.</td>
+          </tr>
+          <tr>
+            <td>Netflix / Prime asks for login</td>
+            <td>Use the house account details provided by the host. Do not create a new account. Contact Anoop if the account credentials have changed.</td>
+          </tr>
+          <tr>
+            <td>Can't hear audio from TV</td>
+            <td>Check the TV volume and ensure it isn't muted. Check if an external speaker or soundbar is connected — it may need to be turned on separately.</td>
+          </tr>
+          <tr>
+            <td>Remote control not working</td>
+            <td>Point directly at the TV sensor (bottom centre). Replace batteries if available. As a last resort, use the physical buttons on the side of the TV.</td>
+          </tr>
+          <tr>
+            <td>Internet still not working after restart</td>
+            <td>Contact Anoop via WhatsApp: <a href="https://wa.me/61402745853">0402 745 853</a>. Include a description of what you tried.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── 7. Host Contact ── -->
+  <div class="host-card">
+    <h2 class="host-card__title">Still having trouble? Contact Anoop</h2>
+    <p class="host-card__sub">Your host at Quiet Corners of Australia — available via WhatsApp during reasonable hours.</p>
+    <div class="host-card__btns">
+      <a href="https://wa.me/61402745853?text=Hi%20Anoop%2C%20I%20need%20help%20with%20the%20TV%20or%20Wi-Fi." class="btn-wa" target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp Anoop
+      </a>
+      <a href="tel:+61402745853" class="btn-tel">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke="currentColor" stroke-width="1.5"/></svg>
+        Call 0402 745 853
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<footer class="page-footer">
+  <p>&copy; <span id="yr"></span> Quiet Corners of Australia &nbsp;&middot;&nbsp; <a href="index.html">Back to website</a> &nbsp;&middot;&nbsp; <a href="house-rules.html">House Rules</a></p>
+</footer>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
