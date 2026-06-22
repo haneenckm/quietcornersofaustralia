@@ -74,15 +74,16 @@
 
   var ROOM_LABELS = {
     single:   'Single Room',
+    double:   'Double Room',
     double_a: 'Double Room A',
     double_b: 'Double Room B',
     doubleA:  'Double Room A',
-    doubleB:  'Double Room B',
-    double:   'Double Room'
+    doubleB:  'Double Room B'
   };
 
   var MAX_GUESTS = {
-    single: 1,
+    single:   1,
+    double:   2,
     double_a: 2,
     double_b: 2
   };
@@ -574,20 +575,46 @@
     function getSelectedGuests() { return parseInt(bkGuests ? bkGuests.value : '1', 10) || 1; }
     function hasPet() { return bkPetYes && bkPetYes.checked; }
 
-    /* ── Update guest options based on room ── */
+    /* ── Resolve virtual "double" to a physical rate key for pricing ── */
+    /* Public key "double" maps to double_a rates for display; allocation
+       happens server-side based on live availability                     */
+    function getRateKey(roomVal, guests) {
+      if (roomVal === 'single')   return 'single';
+      if (roomVal === 'double')   return guests >= 2 ? 'double_b' : 'double_a';
+      if (roomVal === 'double_a') return guests >= 2 ? 'double_b' : 'double_a';
+      if (roomVal === 'double_b') return guests >= 2 ? 'double_b' : 'double_a';
+      return roomVal;
+    }
+
+    /* ── Update guest options based on virtual room selection (spec §1) ── */
     function updateGuestOptions() {
       if (!bkRoom || !bkGuests) return;
-      var key      = bkRoom.value;
-      var maxG     = MAX_GUESTS[key] || 1;
-      var current  = getSelectedGuests();
+      var key  = bkRoom.value;
+      var maxG = (key === 'single') ? 1 : 2;
+      var current = getSelectedGuests();
       bkGuests.innerHTML = '';
-      for (var i = 1; i <= maxG; i++) {
-        var opt = document.createElement('option');
-        opt.value = i;
-        opt.textContent = i === 1 ? '1 Guest' : i + ' Guests';
-        bkGuests.appendChild(opt);
+
+      if (key === 'single') {
+        // Single Room: locked to 1 guest only (spec §1)
+        var opt1 = document.createElement('option');
+        opt1.value = '1';
+        opt1.textContent = '1 Guest';
+        bkGuests.appendChild(opt1);
+        bkGuests.value = '1';
+        bkGuests.disabled = true;
+      } else {
+        bkGuests.disabled = false;
+        // Double Room: 1 Guest ($120/night) or 2 Guests ($160/night) — spec §1
+        var optA = document.createElement('option');
+        optA.value = '1';
+        optA.textContent = '1 Guest — Single Occupancy ($120/night)';
+        var optB = document.createElement('option');
+        optB.value = '2';
+        optB.textContent = '2 Guests ($160/night)';
+        bkGuests.appendChild(optA);
+        bkGuests.appendChild(optB);
+        bkGuests.value = Math.min(current, 2);
       }
-      bkGuests.value = Math.min(current, maxG);
     }
 
     /* ── Live price result ── */
@@ -600,9 +627,16 @@
       var g   = getSelectedGuests();
       var pet = hasPet();
       if (!ci || !co || !rk || co <= ci) { bkResult.hidden = true; bkResult.innerHTML = ''; return; }
-      var est = calcEstimate(rk, ci, co, byo, g, pet);
+
+      /* Map virtual "double" to a physical rate key for pricing calculation */
+      var rateKey = getRateKey(rk, g);
+      var est = calcEstimate(rateKey, ci, co, byo, g, pet);
       if (!est) { bkResult.hidden = true; return; }
-      var rate = getRoomRate(rk, g);
+      var rate = getRoomRate(rateKey, g);
+
+      /* Display label: "Double Room" for both virtual double options */
+      var displayLabel = rk === 'double' ? 'Double Room' : (ROOM_LABELS[rk] || rk);
+
       var rows = '';
       if (est.tier === 'nightly') {
         rows += pe2row('Rate', fmt(est.perNight) + '/night' + (byo ? ' (BYO)' : ''));
@@ -623,7 +657,7 @@
       bkResult.innerHTML =
         '<div class="pe2">' +
           '<div class="pe2-head"><span class="pe2-tb ' + est.tier + '">' + TIER_LABELS[est.tier] + '</span>' +
-          '<span class="pe2-room">' + (ROOM_LABELS[rk] || rk) + ' &middot; ' + g + ' guest' + (g > 1 ? 's' : '') + ' &middot; ' + est.days + ' night' + (est.days !== 1 ? 's' : '') + '</span></div>' +
+          '<span class="pe2-room">' + displayLabel + ' &middot; ' + g + ' guest' + (g > 1 ? 's' : '') + ' &middot; ' + est.days + ' night' + (est.days !== 1 ? 's' : '') + '</span></div>' +
           '<div class="pe2-breakdown">' + rows + '</div>' +
           '<div class="pe2-total"><span>Estimated Total</span><span class="pe2-total-amt">' + fmt(est.total) + '</span></div>' +
           savingLine +
@@ -741,17 +775,19 @@
       var g   = getSelectedGuests();
       var byo = bkBYO ? bkBYO.checked : false;
       var pet = hasPet();
-      var est = (ci && co && rk) ? calcEstimate(rk, new Date(ci), new Date(co), byo, g, pet) : null;
-      var countryVal = bkCountry ? bkCountry.value : 'Australia';
+      var rateKey = getRateKey(rk, g);
+      var est = (ci && co && rk) ? calcEstimate(rateKey, new Date(ci), new Date(co), byo, g, pet) : null;
+      var countryVal  = bkCountry ? bkCountry.value : 'Australia';
+      var displayRoom = rk === 'double' ? 'Double Room' : (ROOM_LABELS[rk] || rk);
       var lines = [
         'Hello Anoop, I would like to make a booking enquiry for Quiet Corners of Australia.', '',
-        '*Room:* ' + (ROOM_LABELS[rk] || rk) + ' | Woody House By QCOA',
-        '*Guests:* ' + g,
-        '*Check-in:* ' + ci,
+        '*Room:* '    + displayRoom + ' | Woody House By QCOA',
+        '*Guests:* '  + g,
+        '*Check-in:* '  + ci,
         '*Check-out:* ' + co,
-        '*Nights:* ' + (est ? est.days : '?'),
+        '*Nights:* '    + (est ? est.days : '?'),
         '*BYO Linen:* ' + (byo ? 'Yes' : 'No'),
-        '*Pet:* ' + (pet ? 'Yes — ' + (bkPetCount ? bkPetCount.value : '1') + ' × ' + (bkPetType ? bkPetType.options[bkPetType.selectedIndex].text : '') : 'No'),
+        '*Pet:* '       + (pet ? 'Yes — ' + (bkPetCount ? bkPetCount.value : '1') + ' × ' + (bkPetType ? bkPetType.options[bkPetType.selectedIndex].text : '') : 'No'),
         '*Estimated Total:* ' + (est ? fmt(est.total) : 'TBD'),
         '',
         '*Guest Name:* '   + (bkName    ? bkName.value    : ''),

@@ -1,241 +1,453 @@
 'use strict';
 
-const ical = require('node-ical');
+/**
+ * icalSync.js — Multi-platform iCal sync engine
+ *
+ * Spec §2: Syncs 3 rooms × 3 platforms (Airbnb, Booking.com, Agoda) = 9 feeds
+ * Spec §3: Upsert by reservation_uid, cancellation cleanup, robust parsing,
+ *          browser-like UA headers to bypass OTA firewalls
+ * Spec §4: Writes to `reservations` table (room_id, source, reservation_uid,
+ *          check_in, check_out, summary) and `sync_logs` (room_id, platform,
+ *          events_found, events_imported, status, message)
+ */
 
+/* ── Try to load node-ical for fallback parsing ────────────────────── */
+let nodeIcal = null;
+try { nodeIcal = require('node-ical'); } catch (_) { /* optional */ }
+
+/* ─────────────────────────────────────────────────────────────────────
+   DATE UTILITIES
+───────────────────────────────────────────────────────────────────── */
 function toDateStr(d) {
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const y   = d.getFullYear();
+  const m   = String(d.getMonth() + 1).padStart(2, '0');
   const day = String(d.getDate()).padStart(2, '0');
-  return y + '-' + m + '-' + day;
+  return `${y}-${m}-${day}`;
 }
 
-function parseIcsDate(str) {
+function parseIcsDateStr(str) {
   if (!str) return null;
-  var clean = str.replace(/[TZ]/g, '').replace(/\D/g, '');
+  // Handle VALUE=DATE (pure date: 20240601) and datetime (20240601T120000Z)
+  const clean = str.replace(/[TZ\s]/g, '').replace(/[^\d]/g, '');
   if (clean.length >= 8) {
-    var y = clean.slice(0, 4);
-    var mo = clean.slice(4, 6);
-    var day = clean.slice(6, 8);
-    return new Date(y + '-' + mo + '-' + day + 'T12:00:00');
+    const y   = clean.slice(0, 4);
+    const mo  = clean.slice(4, 6);
+    const day = clean.slice(6, 8);
+    // Use noon UTC to avoid DST boundary issues
+    const d = new Date(`${y}-${mo}-${day}T12:00:00Z`);
+    return isNaN(d.getTime()) ? null : d;
   }
   return null;
 }
 
-function parseIcsText(text) {
-  var events = [];
-  var blocks = text.split('BEGIN:VEVENT');
+function isAllDayEvent(block) {
+  // VALUE=DATE in DTSTART line, or DTEND has no time component
+  return /DTSTART[^:]*:VALUE=DATE/i.test(block) ||
+         /DTSTART;VALUE=DATE/i.test(block) ||
+         /DTSTART:\d{8}[^T]/i.test(block);
+}
 
-  for (var i = 1; i < blocks.length; i++) {
-    var block = blocks[i];
-    var get = function (key) {
-      var re = new RegExp(key + '[^:]*:([^\\r\\n]+)', 'i');
-      var m = block.match(re);
-      return m ? m[1].trim() : '';
-    };
+/* ─────────────────────────────────────────────────────────────────────
+   ROBUST iCAL TEXT PARSER  (spec §3 — fixes 0-events bug)
+   Handles:
+   - Folded lines (RFC 5545 line folding with CRLF + whitespace)
+   - Multiple property parameters (DTSTART;TZID=...:value)
+   - VEVENT blocks with any line ending (CRLF or LF)
+   - Extracts UID, DTSTART, DTEND, SUMMARY
+───────────────────────────────────────────────────────────────────── */
+function unfoldLines(text) {
+  // RFC 5545 §3.1: unfold CRLF/LF followed by a single whitespace char
+  return text.replace(/\r\n[ \t]/g, '').replace(/\n[ \t]/g, '');
+}
 
-    var start = parseIcsDate(get('DTSTART'));
-    var endRaw = get('DTEND');
-    var end = parseIcsDate(endRaw) || (start ? new Date(start) : null);
-    var summary = get('SUMMARY') || 'Booked';
+function extractProp(block, name) {
+  // Match: NAME, NAME;PARAM=val, NAME;PARAM=val;PARAM2=val2
+  // Returns the value part after the first colon
+  const re = new RegExp(`^${name}(?:;[^:]+)?:(.+)$`, 'im');
+  const m  = block.match(re);
+  return m ? m[1].trim() : '';
+}
 
-    if (!start || !end) continue;
+function parseIcsText(rawText) {
+  const events = [];
+  const text   = unfoldLines(rawText);
 
-    // All-day iCal DTEND is exclusive
-    if (/VALUE=DATE/i.test(block) || !/T\d/.test(endRaw)) {
-      if (end > start) end.setDate(end.getDate() - 1);
+  // Split on BEGIN:VEVENT — index 0 is the header
+  const vevents = text.split(/BEGIN:VEVENT/i);
+
+  for (let i = 1; i < vevents.length; i++) {
+    const block = vevents[i];
+
+    const uidRaw     = extractProp(block, 'UID');
+    const startRaw   = extractProp(block, 'DTSTART');
+    const endRaw     = extractProp(block, 'DTEND');
+    const summaryRaw = extractProp(block, 'SUMMARY') || 'Booked';
+
+    if (!startRaw) continue;
+
+    let startDate = parseIcsDateStr(startRaw);
+    if (!startDate) continue;
+
+    let endDate = endRaw ? parseIcsDateStr(endRaw) : new Date(startDate);
+    if (!endDate) endDate = new Date(startDate);
+
+    // All-day iCal: DTEND is exclusive (checkout day), subtract one day
+    const allDay = isAllDayEvent(block) || (!endRaw.includes('T'));
+    if (allDay && endDate > startDate) {
+      endDate = new Date(endDate);
+      endDate.setDate(endDate.getDate() - 1);
     }
-    if (end < start) end = new Date(start);
+    if (endDate < startDate) endDate = new Date(startDate);
+
+    // Generate a stable UID if one is missing
+    const uid = uidRaw || `generated-${toDateStr(startDate)}-${toDateStr(endDate)}-${i}`;
 
     events.push({
-      start: toDateStr(start),
-      end: toDateStr(end),
-      summary: summary
+      uid,
+      start:   toDateStr(startDate),
+      end:     toDateStr(endDate),
+      summary: summaryRaw
     });
   }
 
   return events;
 }
 
-function parseEventDates(event) {
-  if (!event || !event.start) return null;
-  const start = event.start instanceof Date ? event.start : new Date(event.start);
-  let end = event.end instanceof Date ? event.end : new Date(event.end || event.start);
-  if (event.datetype === 'date' || (end.getHours() === 0 && end.getMinutes() === 0)) {
-    end = new Date(end);
-    if (end > start) end.setDate(end.getDate() - 1);
+/* ─────────────────────────────────────────────────────────────────────
+   FALLBACK: node-ical library parser
+───────────────────────────────────────────────────────────────────── */
+function parseWithNodeIcal(text) {
+  if (!nodeIcal) return [];
+  try {
+    const data   = nodeIcal.sync.parseICS(text);
+    const events = [];
+    for (const key of Object.keys(data)) {
+      const item = data[key];
+      if (item.type !== 'VEVENT') continue;
+      if (!item.start) continue;
+
+      const start = item.start instanceof Date ? item.start : new Date(item.start);
+      let end     = item.end   instanceof Date ? item.end   : new Date(item.end || item.start);
+
+      // All-day: end is exclusive
+      if (item.datetype === 'date' || (end.getHours() === 0 && end.getMinutes() === 0 && end > start)) {
+        end = new Date(end);
+        end.setDate(end.getDate() - 1);
+      }
+      if (end < start) end = new Date(start);
+
+      const uid = item.uid || `nodeical-${toDateStr(start)}-${toDateStr(end)}`;
+      events.push({ uid, start: toDateStr(start), end: toDateStr(end), summary: item.summary || 'Booked' });
+    }
+    return events;
+  } catch (_) {
+    return [];
   }
-  if (end < start) end = new Date(start);
-  return { start: toDateStr(start), end: toDateStr(end), summary: event.summary || 'Booked' };
 }
 
-async function fetchIcalEvents(url) {
-  var controller = new AbortController();
-  var timer = setTimeout(function () { controller.abort(); }, 30000);
+/* ─────────────────────────────────────────────────────────────────────
+   HTTP FETCH WITH BROWSER-LIKE UA (spec §3 — bypass OTA firewalls)
+───────────────────────────────────────────────────────────────────── */
+const FETCH_HEADERS = {
+  'User-Agent':      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+  'Accept':          'text/calendar, text/plain, */*',
+  'Accept-Language': 'en-AU,en;q=0.9',
+  'Cache-Control':   'no-cache',
+  'Pragma':          'no-cache'
+};
+
+async function fetchIcalText(url) {
+  const controller = new AbortController();
+  const timer      = setTimeout(() => controller.abort(), 30000);
 
   try {
-    var res = await fetch(url, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; QuietCorners-Calendar/1.0)',
-        Accept: 'text/calendar,text/plain,*/*'
-      },
-      signal: controller.signal
-    });
+    const res = await fetch(url, { headers: FETCH_HEADERS, signal: controller.signal });
     clearTimeout(timer);
 
-    if (!res.ok) throw new Error('HTTP ' + res.status + ' fetching iCal feed');
+    if (!res.ok) throw new Error(`HTTP ${res.status} from ${url}`);
 
-    var text = await res.text();
-    if (!text || text.indexOf('BEGIN:VCALENDAR') === -1) {
-      throw new Error('Invalid iCal response from feed URL');
+    const text = await res.text();
+    if (!text || !text.includes('BEGIN:VCALENDAR')) {
+      throw new Error(`Invalid iCal response (no BEGIN:VCALENDAR) from ${url}`);
     }
-
-    var events = parseIcsText(text);
-
-    if (!events.length) {
-      try {
-        var data = ical.sync.parse(text);
-        for (var key of Object.keys(data)) {
-          var item = data[key];
-          if (item.type !== 'VEVENT') continue;
-          var parsed = parseEventDates(item);
-          if (parsed) events.push(parsed);
-        }
-      } catch (e) { /* use manual parse result */ }
-    }
-
-    return events;
+    return text;
   } catch (err) {
     clearTimeout(timer);
     throw err;
   }
 }
 
-function syncInventoryFeed(db, inventoryKey, url) {
-  const log = db.prepare(`
-    INSERT INTO sync_logs (inventory_key, status, message, events_count)
-    VALUES (?, ?, ?, ?)
-  `);
+async function fetchAndParseIcal(url) {
+  const text = await fetchIcalText(url);
 
-  return fetchIcalEvents(url)
-    .then(function (events) {
-      const del = db.prepare("DELETE FROM calendar_blocks WHERE inventory_key = ? AND source = 'airbnb'");
-      const ins = db.prepare(`
-        INSERT INTO calendar_blocks (inventory_key, start_date, end_date, source, summary)
-        VALUES (?, ?, ?, 'airbnb', ?)
-      `);
+  // Primary: our robust manual parser
+  let events = parseIcsText(text);
 
-      const tx = db.transaction(function () {
-        del.run(inventoryKey);
-        events.forEach(function (ev) {
-          ins.run(inventoryKey, ev.start, ev.end, 'airbnb', ev.summary);
-        });
-        db.prepare("UPDATE inventory SET updated_at = datetime('now') WHERE key = ?").run(inventoryKey);
+  // Fallback: node-ical if primary found nothing
+  if (events.length === 0) {
+    events = parseWithNodeIcal(text);
+  }
+
+  return events;
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   SINGLE FEED SYNC — one room × one platform
+   Spec §3: upsert by UID, delete cancelled reservations
+───────────────────────────────────────────────────────────────────── */
+async function syncOneFeed(db, roomId, platform, url) {
+  let found = 0, imported = 0;
+
+  try {
+    const events = await fetchAndParseIcal(url);
+    found = events.length;
+
+    const uidsInFeed = events.map(e => e.uid);
+
+    // Upsert each event
+    const upsertStmt = db.prepare('INSERT INTO reservations');
+    events.forEach(ev => {
+      const result = upsertStmt.run({
+        room_id:         roomId,
+        source:          platform,
+        reservation_uid: ev.uid,
+        check_in:        ev.start,
+        check_out:       ev.end,
+        summary:         ev.summary
       });
-      tx();
-
-      log.run(inventoryKey, 'success', 'Synced ' + events.length + ' events from Airbnb iCal', events.length);
-      return { inventoryKey, events: events.length, status: 'success' };
-    })
-    .catch(function (err) {
-      log.run(inventoryKey, 'error', err.message || String(err), 0);
-      return { inventoryKey, events: 0, status: 'error', error: err.message };
+      if (!result.updated) imported++;
     });
-}
 
-function syncAllFeeds(db) {
-  const rows = db.prepare('SELECT key, ical_url FROM inventory WHERE ical_url IS NOT NULL').all();
-  return Promise.all(rows.map(function (row) {
-    return syncInventoryFeed(db, row.key, row.ical_url);
-  }));
-}
+    // Cleanup: remove reservations from this room+platform not in current feed
+    // (handles cancellations/revisions)
+    db.prepare('DELETE FROM reservations WHERE room_id AND source').run(roomId, platform, uidsInFeed);
 
-function getBlocksForInventory(db, inventoryKey) {
-  return db.prepare(`
-    SELECT id, inventory_key, start_date, end_date, source, summary
-    FROM calendar_blocks WHERE inventory_key = ?
-    ORDER BY start_date
-  `).all(inventoryKey);
-}
+    // Update inventory timestamp
+    db.prepare('UPDATE inventory SET updated_at').run(roomId);
 
-function isNightBlocked(db, inventoryKey, dateStr) {
-  const row = db.prepare(`
-    SELECT 1 FROM calendar_blocks
-    WHERE inventory_key = ? AND start_date <= ? AND end_date >= ?
-    LIMIT 1
-  `).get(inventoryKey, dateStr, dateStr);
-  return !!row;
-}
+    // Log success
+    db.prepare('INSERT INTO sync_logs').run({
+      room_id:         roomId,
+      platform,
+      events_found:    found,
+      events_imported: imported,
+      status:          'success',
+      message:         `Synced ${found} events (${imported} new/updated) from ${platform}`
+    });
 
-function eachNight(checkin, checkout, fn) {
-  const cur = new Date(checkin + 'T12:00:00');
-  const end = new Date(checkout + 'T12:00:00');
-  while (cur < end) {
-    fn(toDateStr(cur));
-    cur.setDate(cur.getDate() + 1);
+    return { roomId, platform, found, imported, status: 'success' };
+
+  } catch (err) {
+    // Log failure
+    db.prepare('INSERT INTO sync_logs').run({
+      room_id:         roomId,
+      platform,
+      events_found:    0,
+      events_imported: 0,
+      status:          'error',
+      message:         err.message || String(err)
+    });
+
+    return { roomId, platform, found: 0, imported: 0, status: 'error', error: err.message };
   }
 }
 
-function isRangeAvailable(db, inventoryKeys, checkin, checkout) {
+/* ─────────────────────────────────────────────────────────────────────
+   SYNC ALL FEEDS — all 9 combinations (spec §2 + §3)
+───────────────────────────────────────────────────────────────────── */
+async function syncAllFeeds(db) {
+  const { OTA_FEEDS } = db;
+  if (!OTA_FEEDS) {
+    console.error('[icalSync] db.OTA_FEEDS not found — db.js may need update');
+    return [];
+  }
+
+  const jobs = [];
+  for (const [roomId, platforms] of Object.entries(OTA_FEEDS)) {
+    for (const [platform, url] of Object.entries(platforms)) {
+      jobs.push(syncOneFeed(db, roomId, platform, url));
+    }
+  }
+
+  const results = await Promise.allSettled(jobs);
+  return results.map(r => r.status === 'fulfilled' ? r.value : { status: 'error', error: r.reason?.message });
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   AVAILABILITY HELPERS — now query `reservations` table
+   Manual blocks (calendar_blocks) are also checked
+───────────────────────────────────────────────────────────────────── */
+function isNightBlockedByReservation(db, roomId, dateStr) {
+  // Check OTA reservations
+  const res = db.prepare('SELECT 1 FROM reservations WHERE room_id').get(roomId, dateStr, dateStr);
+  if (res) return true;
+  // Check manual host blocks (calendar_blocks table)
+  const blk = db.prepare('SELECT 1 FROM calendar_blocks WHERE inventory_key').get(roomId, dateStr, dateStr);
+  return !!blk;
+}
+
+function isNightBlocked(db, roomId, dateStr) {
+  return isNightBlockedByReservation(db, roomId, dateStr);
+}
+
+function eachNight(checkin, checkout, fn) {
+  const cur = new Date(checkin + 'T12:00:00Z');
+  const end = new Date(checkout + 'T12:00:00Z');
+  while (cur < end) {
+    fn(toDateStr(cur));
+    cur.setUTCDate(cur.getUTCDate() + 1);
+  }
+}
+
+function isRangeAvailable(db, roomIds, checkin, checkout) {
   if (!checkin || !checkout || checkout <= checkin) return false;
-  var available = false;
-  inventoryKeys.forEach(function (key) {
-    var unitFree = true;
-    eachNight(checkin, checkout, function (night) {
-      if (isNightBlocked(db, key, night)) unitFree = false;
+  return roomIds.some(roomId => {
+    let free = true;
+    eachNight(checkin, checkout, night => {
+      if (isNightBlocked(db, roomId, night)) free = false;
     });
-    if (unitFree) available = true;
+    return free;
   });
-  return available;
+}
+
+/* Which physical double room is free for a date range? Returns key or null */
+function allocateDoubleRoom(db, checkin, checkout) {
+  for (const key of ['double_a', 'double_b']) {
+    if (isRangeAvailable(db, [key], checkin, checkout)) return key;
+  }
+  return null; // both occupied
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   CALENDAR STATUS — for public calendar display
+   Returns per-day status with source info for colour coding
+───────────────────────────────────────────────────────────────────── */
+function getDayStatus(db, roomId, dateStr) {
+  // Check reservations (OTA)
+  const store = db.store;
+  const res = store.reservations.find(r =>
+    r.room_id === roomId && r.check_in <= dateStr && r.check_out >= dateStr
+  );
+  if (res) return { available: false, source: res.source, summary: res.summary };
+
+  // Check manual blocks
+  const blk = store.calendar_blocks.find(b =>
+    b.inventory_key === roomId && b.start_date <= dateStr && b.end_date >= dateStr
+  );
+  if (blk) return { available: false, source: 'manual', summary: blk.summary };
+
+  return { available: true, source: null, summary: null };
 }
 
 function getCalendarStatus(db, product, year, month) {
-  var daysInMonth = new Date(year, month + 1, 0).getDate();
-  var result = [];
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const result      = [];
 
-  for (var d = 1; d <= daysInMonth; d++) {
-    var dateStr = year + '-' + String(month + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
-    var status = { date: dateStr, available: true, source: null, unitsFree: 0 };
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    let status    = { date: dateStr, available: true, source: null, summary: null, unitsFree: 0 };
 
     if (product === 'single') {
-      status.available = !isNightBlocked(db, 'single', dateStr);
-      status.unitsFree = status.available ? 1 : 0;
-      if (!status.available) status.source = 'airbnb';
-    } else if (product === 'double_a') {
-      status.available = !isNightBlocked(db, 'double_a', dateStr);
-      status.unitsFree = status.available ? 1 : 0;
-      if (!status.available) status.source = 'airbnb';
-    } else if (product === 'double_b') {
-      status.available = !isNightBlocked(db, 'double_b', dateStr);
-      status.unitsFree = status.available ? 1 : 0;
-      if (!status.available) status.source = 'airbnb';
+      const ds = getDayStatus(db, 'single', dateStr);
+      status.available = ds.available;
+      status.source    = ds.source;
+      status.summary   = ds.summary;
+      status.unitsFree = ds.available ? 1 : 0;
+
+    } else if (product === 'double_a' || product === 'double_b') {
+      const ds = getDayStatus(db, product, dateStr);
+      status.available = ds.available;
+      status.source    = ds.source;
+      status.summary   = ds.summary;
+      status.unitsFree = ds.available ? 1 : 0;
+
     } else if (product === 'double') {
-      var aFree = !isNightBlocked(db, 'double_a', dateStr);
-      var bFree = !isNightBlocked(db, 'double_b', dateStr);
-      status.unitsFree = (aFree ? 1 : 0) + (bFree ? 1 : 0);
-      status.available = status.unitsFree > 0;
-      if (!status.available) status.source = 'airbnb';
-      else if (!aFree || !bFree) status.source = 'partial';
+      // Virtual double — aggregate double_a + double_b
+      const dsA = getDayStatus(db, 'double_a', dateStr);
+      const dsB = getDayStatus(db, 'double_b', dateStr);
+      const free = (dsA.available ? 1 : 0) + (dsB.available ? 1 : 0);
+      status.unitsFree = free;
+      status.available = free > 0;
+      if (!status.available) {
+        // Both booked — show the dominant source (prefer external OTA)
+        status.source  = dsA.source || dsB.source;
+        status.summary = dsA.summary || dsB.summary;
+      } else if (free === 1) {
+        // One still free, one blocked
+        status.source  = dsA.available ? null : dsA.source;
+        status.summary = 'partial';
+      }
+
     } else {
-      var sFree  = !isNightBlocked(db, 'single',   dateStr);
-      var da     = !isNightBlocked(db, 'double_a',  dateStr);
-      var dbFree = !isNightBlocked(db, 'double_b',  dateStr);
-      status.available = sFree || da || dbFree;
-      status.unitsFree = (sFree ? 1 : 0) + (da ? 1 : 0) + (dbFree ? 1 : 0);
+      // 'all'
+      const dsS  = getDayStatus(db, 'single',   dateStr);
+      const dsA  = getDayStatus(db, 'double_a', dateStr);
+      const dsB  = getDayStatus(db, 'double_b', dateStr);
+      const free = (dsS.available ? 1 : 0) + (dsA.available ? 1 : 0) + (dsB.available ? 1 : 0);
+      status.unitsFree = free;
+      status.available = free > 0;
+      if (!status.available) {
+        status.source = dsS.source || dsA.source || dsB.source;
+      }
     }
 
     result.push(status);
   }
+
   return result;
 }
 
+/* ─────────────────────────────────────────────────────────────────────
+   GET BLOCKS FOR INVENTORY — returns reservations + manual blocks
+   for a given room (used by admin calendar)
+───────────────────────────────────────────────────────────────────── */
+function getBlocksForInventory(db, roomId) {
+  const store = db.store;
+
+  // OTA reservations
+  const reservations = store.reservations
+    .filter(r => r.room_id === roomId)
+    .map(r => ({
+      id:            r.id,
+      inventory_key: r.room_id,
+      start_date:    r.check_in,
+      end_date:      r.check_out,
+      source:        r.source,
+      summary:       r.summary,
+      reservation_uid: r.reservation_uid,
+      type:          'reservation'
+    }));
+
+  // Manual blocks
+  const manualBlocks = store.calendar_blocks
+    .filter(b => b.inventory_key === roomId)
+    .map(b => ({
+      id:            b.id,
+      inventory_key: b.inventory_key,
+      start_date:    b.start_date,
+      end_date:      b.end_date,
+      source:        'manual',
+      summary:       b.summary,
+      type:          'manual_block'
+    }));
+
+  return [...reservations, ...manualBlocks]
+    .sort((a, b) => a.start_date.localeCompare(b.start_date));
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   EXPORTS
+───────────────────────────────────────────────────────────────────── */
 module.exports = {
   syncAllFeeds,
-  syncInventoryFeed,
+  syncOneFeed,
+  fetchAndParseIcal,
+  parseIcsText,
   getBlocksForInventory,
   isRangeAvailable,
+  allocateDoubleRoom,
   getCalendarStatus,
-  toDateStr,
-  eachNight,
   isNightBlocked,
-  parseIcsText
+  eachNight,
+  toDateStr
 };

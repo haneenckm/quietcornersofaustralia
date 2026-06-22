@@ -8,12 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f5f2ec;--surface:#fff;--text:#2b2b2b;--muted:#6b7280;--accent:#4a6741;--accent-light:#e8efe6;--gold:#c89b3c;--border:#e5e0d8;--danger:#c53030;--radius:12px;--shadow:0 4px 24px rgba(0,0,0,.08);}
+:root{--bg:#f5f2ec;--surface:#fff;--text:#2b2b2b;--muted:#6b7280;--accent:#4a6741;--accent-light:#e8efe6;--gold:#c89b3c;--border:#e5e0d8;--danger:#c53030;--radius:12px;--shadow:0 4px 24px rgba(0,0,0,.08);
+  --src-airbnb:#FF5A5F;--src-booking:#003B95;--src-agoda:#E53935;--src-manual:#808080;--src-website:#2E7D32;}
 *{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
 a{color:var(--accent);}
-.wrap{max-width:1100px;margin:0 auto;padding:2rem 1.25rem;}
-h1,h2{font-family:'Playfair Display',serif;}
+.wrap{max-width:1140px;margin:0 auto;padding:2rem 1.25rem;}
+h1,h2,h3{font-family:'Playfair Display',serif;}
 .login-card{max-width:400px;margin:4rem auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow);}
 .login-card h1{font-size:1.5rem;margin-bottom:.25rem;}
 .login-card p{color:var(--muted);font-size:.875rem;margin-bottom:1.5rem;}
@@ -21,38 +22,110 @@ h1,h2{font-family:'Playfair Display',serif;}
 .field label{display:block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.35rem;}
 .field input,.field select{width:100%;padding:.75rem 1rem;border:1.5px solid var(--border);border-radius:8px;font-size:1rem;}
 .field input:focus,.field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-light);}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem 1.25rem;border:none;border-radius:8px;font-weight:600;font-size:.875rem;cursor:pointer;transition:opacity .2s;}
-.btn--primary{background:var(--accent);color:#fff;width:100%;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem 1.25rem;border:none;border-radius:8px;font-weight:600;font-size:.875rem;cursor:pointer;transition:all .2s;}
+.btn--primary{background:var(--accent);color:#fff;}
 .btn--primary:hover{opacity:.9;}
 .btn--outline{background:transparent;border:1.5px solid var(--border);color:var(--text);}
-.btn--sm{padding:.45rem .85rem;font-size:.75rem;}
+.btn--outline:hover{border-color:var(--accent);color:var(--accent);}
 .btn--danger{background:var(--danger);color:#fff;}
+.btn--success{background:#2E7D32;color:#fff;}
+.btn--sm{padding:.4rem .85rem;font-size:.75rem;}
+.btn--full{width:100%;}
 .err{color:var(--danger);font-size:.8125rem;margin-top:.75rem;}
+/* Header */
 .hdr{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:2rem;flex-wrap:wrap;}
 .hdr h1{font-size:1.75rem;}
-.hdr-actions{display:flex;gap:.75rem;align-items:center;}
+.hdr-actions{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;}
 .badge{font-size:.68rem;font-weight:700;text-transform:uppercase;background:var(--gold);color:#2b2b2b;padding:.2rem .65rem;border-radius:999px;}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem;}
-.metric{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;text-align:center;}
-.metric__val{font-family:'Playfair Display',serif;font-size:2rem;color:var(--accent);font-weight:700;}
-.metric__lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:.25rem;}
+/* Tab nav */
+.tab-nav{display:flex;gap:2px;background:var(--border);border-radius:10px;padding:3px;margin-bottom:1.75rem;flex-wrap:wrap;}
+.tab-btn{flex:1;min-width:100px;padding:.5rem .85rem;font-size:.78rem;font-weight:600;border:none;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;transition:all .2s;white-space:nowrap;}
+.tab-btn.is-active{background:var(--surface);color:var(--accent);box-shadow:0 1px 6px rgba(0,0,0,.08);}
+.tab-pane{display:none;}.tab-pane.is-active{display:block;}
+/* Metric grid */
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;margin-bottom:2rem;}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.25rem;text-align:center;}
+.metric__val{font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--accent);font-weight:700;line-height:1;}
+.metric__lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:.35rem;}
+.metric--airbnb .metric__val{color:var(--src-airbnb);}
+.metric--booking .metric__val{color:var(--src-booking);}
+.metric--agoda .metric__val{color:var(--src-agoda);}
+.metric--manual .metric__val{color:var(--src-manual);}
+.metric--website .metric__val{color:var(--src-website);}
+/* Panel */
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:1.5rem;overflow:hidden;}
-.panel__hdr{padding:1rem 1.25rem;border-bottom:1px solid var(--border);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.panel__hdr{padding:.9rem 1.25rem;border-bottom:1px solid var(--border);font-weight:600;font-size:.9375rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
 .panel__body{padding:1.25rem;}
+/* Tables */
 table{width:100%;border-collapse:collapse;font-size:.875rem;}
-th,td{padding:.65rem 1rem;text-align:left;border-bottom:1px solid var(--border);}
-th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--bg);}
-.form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.75rem;margin-bottom:1rem;}
-.log-list{max-height:280px;overflow-y:auto;}
-.log-item{display:grid;grid-template-columns:auto 1fr auto;gap:.75rem;padding:.65rem 0;border-bottom:1px solid var(--border);font-size:.8125rem;}
+th,td{padding:.6rem 1rem;text-align:left;border-bottom:1px solid var(--border);}
+th{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--bg);}
+tr:last-child td{border-bottom:none;}
+/* Form rows */
+.form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.75rem;margin-bottom:1rem;}
+/* Source badges */
+.src-badge{display:inline-block;padding:.18rem .55rem;border-radius:999px;font-size:.68rem;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.04em;}
+.src-airbnb{background:var(--src-airbnb);}
+.src-booking{background:var(--src-booking);}
+.src-agoda{background:var(--src-agoda);}
+.src-manual{background:var(--src-manual);}
+.src-website{background:var(--src-website);}
+/* Sync logs */
+.log-list{max-height:300px;overflow-y:auto;}
+.log-item{display:grid;grid-template-columns:60px 70px 1fr 60px 60px auto;gap:.6rem;padding:.55rem 0;border-bottom:1px solid var(--border);font-size:.8rem;align-items:center;}
 .log-item:last-child{border-bottom:none;}
-.status-ok{color:var(--accent);font-weight:700;}
-.status-err{color:var(--danger);font-weight:700;}
+.log-ok{color:var(--accent);font-weight:700;}
+.log-err{color:var(--danger);font-weight:700;}
+/* OTA channel cards */
+.ota-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.25rem;}
+.ota-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;}
+.ota-card__title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem;}
+.ota-field{margin-bottom:.75rem;}
+.ota-field label{display:block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.3rem;}
+.ota-field input{width:100%;padding:.6rem .85rem;border:1.5px solid var(--border);border-radius:8px;font-size:.8125rem;font-family:monospace;}
+.ota-field input:focus{outline:none;border-color:var(--accent);}
+.ota-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;}
+.ota-status{font-size:.75rem;margin-top:.5rem;padding:.3rem .65rem;border-radius:6px;display:none;}
+.ota-status.ok{background:#e8f5e9;color:#2e7d32;display:block;}
+.ota-status.err{background:#ffebee;color:#c53030;display:block;}
+/* Calendar */
+.cal-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:1.5rem;}
+.cal-hdr{background:#1F4D3A;color:#F8F5F0;padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.cal-hdr select{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#F8F5F0;padding:.35rem .75rem;border-radius:6px;font-size:.875rem;font-family:Inter,sans-serif;}
+.cal-nav{display:flex;align-items:center;gap:.5rem;}
+.cal-nav-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);color:#F8F5F0;border-radius:999px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.cal-nav-btn:hover{background:rgba(255,255,255,.25);}
+.cal-month{font-family:'Playfair Display',serif;font-size:1.1rem;min-width:160px;text-align:center;}
+.cal-legend{display:flex;flex-wrap:wrap;gap:.85rem;padding:.75rem 1.25rem;background:var(--bg);border-bottom:1px solid var(--border);}
+.cal-legend-item{display:flex;align-items:center;gap:.4rem;font-size:.75rem;color:var(--muted);}
+.cal-swatch{width:13px;height:13px;border-radius:3px;flex-shrink:0;}
+.cal-grid{padding:1rem 1.25rem;}
+.cal-dow{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:.35rem;}
+.cal-dow span{text-align:center;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);}
+.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.cal-day{aspect-ratio:1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:500;color:var(--text);position:relative;cursor:default;}
+.cal-day.is-empty{background:transparent;}
+.cal-day.is-today{background:rgba(200,155,60,.18);color:#b08832;font-weight:700;}
+.cal-day.is-past{opacity:.38;}
+.cal-day.src-airbnb{background:rgba(255,90,95,.18);color:#cc2428;}
+.cal-day.src-booking{background:rgba(0,59,149,.13);color:#003B95;}
+.cal-day.src-agoda{background:rgba(229,57,53,.14);color:#b71c1c;}
+.cal-day.src-manual{background:rgba(128,128,128,.18);color:#555;}
+.cal-day.src-website{background:rgba(46,125,50,.14);color:#2E7D32;}
+/* Tooltip */
+.cal-day .cal-tip{display:none;position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;font-size:.7rem;font-weight:500;white-space:nowrap;padding:.3rem .65rem;border-radius:6px;z-index:100;pointer-events:none;line-height:1.5;}
+.cal-day:hover .cal-tip{display:block;}
+/* Responsive */
+@media(max-width:768px){
+  .log-item{grid-template-columns:50px 60px 1fr;}.log-item>:nth-child(n+4){display:none;}
+  .metric-grid{grid-template-columns:repeat(2,1fr);}
+}
 .hidden{display:none!important;}
-@media(max-width:768px){.grid-3{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
+
+<!-- ── Login ── -->
 <div id="loginView" class="wrap">
   <div class="login-card">
     <h1>Host Dashboard</h1>
@@ -60,212 +133,499 @@ th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mu
     <form id="loginForm">
       <div class="field"><label for="phone">Phone Number</label><input type="tel" id="phone" name="phone" placeholder="+61 400 000 000" autocomplete="tel" required></div>
       <div class="field"><label for="password">Password</label><input type="password" id="password" name="password" autocomplete="current-password" required></div>
-      <button type="submit" class="btn btn--primary">Sign In</button>
+      <button type="submit" class="btn btn--primary btn--full">Sign In</button>
       <p class="err hidden" id="loginErr"></p>
     </form>
     <p style="margin-top:1.25rem;font-size:.8125rem;color:var(--muted);text-align:center;"><a href="/">← Back to website</a></p>
   </div>
 </div>
 
+<!-- ── Dashboard ── -->
 <div id="dashView" class="wrap hidden">
   <div class="hdr">
-    <div><h1>Host Dashboard</h1><p style="color:var(--muted);font-size:.875rem;margin-top:.25rem">Manage inventory, calendars, pricing &amp; sync logs</p></div>
+    <div>
+      <h1>Host Dashboard</h1>
+      <p style="color:var(--muted);font-size:.875rem;margin-top:.2rem">Quiet Corners of Australia — PMS v2.0</p>
+    </div>
     <div class="hdr-actions">
       <span class="badge" id="adminPhone"></span>
-      <button type="button" class="btn btn--outline btn--sm" id="syncNow">Sync iCal Now</button>
+      <button type="button" class="btn btn--outline btn--sm" id="syncNow">⟳ Sync All Now</button>
       <button type="button" class="btn btn--outline btn--sm" id="logoutBtn">Sign Out</button>
     </div>
   </div>
 
-  <div class="grid-3">
-    <div class="metric"><div class="metric__val" id="mBlocks">—</div><div class="metric__lbl">Calendar Blocks</div></div>
-    <div class="metric"><div class="metric__val" id="mNights">—</div><div class="metric__lbl">Booked Nights (30d)</div></div>
-    <div class="metric"><div class="metric__val" id="mUnits">3</div><div class="metric__lbl">Physical Units</div></div>
+  <!-- Tab navigation -->
+  <div class="tab-nav" role="tablist">
+    <button class="tab-btn is-active" data-tab="overview" role="tab">Overview</button>
+    <button class="tab-btn" data-tab="calendar" role="tab">Calendar</button>
+    <button class="tab-btn" data-tab="pricing" role="tab">Pricing</button>
+    <button class="tab-btn" data-tab="ota" role="tab">OTA Channels</button>
+    <button class="tab-btn" data-tab="blocks" role="tab">Blocks</button>
+    <button class="tab-btn" data-tab="logs" role="tab">Sync Logs</button>
   </div>
 
-  <div class="panel">
-    <div class="panel__hdr">Inventory &amp; Pricing <button type="button" class="btn btn--outline btn--sm" id="savePrices">Save Prices</button></div>
-    <div class="panel__body" style="overflow-x:auto">
-      <table id="invTable"><thead><tr><th>Unit</th><th>Nightly ($)</th><th>BYO Disc.</th><th>1+ Wk</th><th>1+ Mo</th><th>3+ Mo</th></tr></thead><tbody></tbody></table>
+  <!-- ══════════ TAB: OVERVIEW ══════════ -->
+  <div class="tab-pane is-active" id="tab-overview">
+
+    <!-- Core metrics -->
+    <div class="metric-grid">
+      <div class="metric"><div class="metric__val" id="mManual">—</div><div class="metric__lbl">Manual Blocks</div></div>
+      <div class="metric"><div class="metric__val" id="mNights">—</div><div class="metric__lbl">Nights Booked (30d)</div></div>
+      <div class="metric"><div class="metric__val" id="mUnits">3</div><div class="metric__lbl">Active Units</div></div>
+      <div class="metric"><div class="metric__val" id="mTotal">—</div><div class="metric__lbl">Total Reservations</div></div>
     </div>
-  </div>
 
-  <div class="panel">
-    <div class="panel__hdr">Manual Calendar Block</div>
-    <div class="panel__body">
-      <div class="form-row">
-        <div class="field"><label for="blockUnit">Physical Unit</label>
-          <select id="blockUnit"><option value="single">Single Room</option><option value="double_a">Double Room A</option><option value="double_b">Double Room B</option></select>
+    <!-- Per-source breakdown -->
+    <div class="panel">
+      <div class="panel__hdr">Bookings by Source</div>
+      <div class="panel__body">
+        <div class="metric-grid" style="margin-bottom:0">
+          <div class="metric metric--airbnb"><div class="metric__val" id="srcAirbnb">—</div><div class="metric__lbl">Airbnb</div></div>
+          <div class="metric metric--booking"><div class="metric__val" id="srcBooking">—</div><div class="metric__lbl">Booking.com</div></div>
+          <div class="metric metric--agoda"><div class="metric__val" id="srcAgoda">—</div><div class="metric__lbl">Agoda</div></div>
+          <div class="metric metric--website"><div class="metric__val" id="srcWebsite">—</div><div class="metric__lbl">Direct</div></div>
+          <div class="metric metric--manual"><div class="metric__val" id="srcManual">—</div><div class="metric__lbl">Manual</div></div>
         </div>
-        <div class="field"><label for="blockStart">Start Date</label><input type="date" id="blockStart"></div>
-        <div class="field"><label for="blockEnd">End Date</label><input type="date" id="blockEnd"></div>
-        <div class="field"><label for="blockNote">Note</label><input type="text" id="blockNote" placeholder="Maintenance, hold, etc."></div>
       </div>
-      <button type="button" class="btn btn--primary btn--sm" id="addBlock" style="width:auto">Add Block</button>
+    </div>
+
+    <!-- Recent blocks -->
+    <div class="panel">
+      <div class="panel__hdr">Recent Reservations &amp; Blocks</div>
+      <div class="panel__body" style="overflow-x:auto;padding:0">
+        <table id="recentTable">
+          <thead><tr><th>Room</th><th>Source</th><th>Check-in</th><th>Check-out</th><th>Summary</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
     </div>
   </div>
 
-  <div class="panel">
-    <div class="panel__hdr">Recent Calendar Blocks</div>
-    <div class="panel__body" style="overflow-x:auto">
-      <table id="blocksTable"><thead><tr><th>Unit</th><th>Dates</th><th>Source</th><th>Summary</th><th></th></tr></thead><tbody></tbody></table>
+  <!-- ══════════ TAB: CALENDAR ══════════ -->
+  <div class="tab-pane" id="tab-calendar">
+    <div class="cal-wrap">
+      <div class="cal-hdr">
+        <div>
+          <div style="font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(248,245,240,.65);margin-bottom:.2rem">Availability</div>
+          <div class="cal-month" id="calMonthLabel">—</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.5rem;align-items:flex-end">
+          <select id="adminCalRoomSel" aria-label="Filter by room">
+            <option value="all">All Rooms</option>
+            <option value="single">Single Room</option>
+            <option value="double_a">Double Room A</option>
+            <option value="double_b">Double Room B</option>
+          </select>
+          <div class="cal-nav">
+            <button class="cal-nav-btn" id="calPrev" aria-label="Prev month">&#8249;</button>
+            <span id="calMonthNav" style="font-size:.875rem;font-weight:600;color:#F8F5F0;min-width:140px;text-align:center"></span>
+            <button class="cal-nav-btn" id="calNext" aria-label="Next month">&#8250;</button>
+          </div>
+        </div>
+      </div>
+      <div class="cal-legend">
+        <span class="cal-legend-item"><span class="cal-swatch" style="background:rgba(255,90,95,.25);border:1.5px solid #FF5A5F"></span>Airbnb</span>
+        <span class="cal-legend-item"><span class="cal-swatch" style="background:rgba(0,59,149,.18);border:1.5px solid #003B95"></span>Booking.com</span>
+        <span class="cal-legend-item"><span class="cal-swatch" style="background:rgba(229,57,53,.18);border:1.5px solid #E53935"></span>Agoda</span>
+        <span class="cal-legend-item"><span class="cal-swatch" style="background:rgba(46,125,50,.18);border:1.5px solid #2E7D32"></span>Direct</span>
+        <span class="cal-legend-item"><span class="cal-swatch" style="background:rgba(128,128,128,.25);border:1.5px solid #808080"></span>Manual</span>
+        <span class="cal-legend-item"><span class="cal-swatch" style="background:rgba(200,155,60,.25);border:1.5px solid #c89b3c"></span>Today</span>
+      </div>
+      <div class="cal-grid">
+        <div class="cal-dow"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+        <div class="cal-days" id="adminCalDays" role="grid"></div>
+      </div>
+    </div>
+
+    <!-- Manual block form -->
+    <div class="panel">
+      <div class="panel__hdr">Add Manual Block</div>
+      <div class="panel__body">
+        <div class="form-row">
+          <div class="field" style="margin:0"><label>Room</label>
+            <select id="blockUnit">
+              <option value="single">Single Room</option>
+              <option value="double_a">Double Room A</option>
+              <option value="double_b">Double Room B</option>
+            </select>
+          </div>
+          <div class="field" style="margin:0"><label>Start Date</label><input type="date" id="blockStart"></div>
+          <div class="field" style="margin:0"><label>End Date</label><input type="date" id="blockEnd"></div>
+          <div class="field" style="margin:0"><label>Note</label><input type="text" id="blockNote" placeholder="Maintenance, hold…"></div>
+        </div>
+        <button type="button" class="btn btn--primary btn--sm" id="addBlock">Add Block</button>
+      </div>
     </div>
   </div>
 
-  <div class="panel">
-    <div class="panel__hdr">iCal Sync Logs</div>
-    <div class="panel__body log-list" id="syncLogs"></div>
+  <!-- ══════════ TAB: PRICING ══════════ -->
+  <div class="tab-pane" id="tab-pricing">
+    <div class="panel">
+      <div class="panel__hdr">Inventory &amp; Pricing <button type="button" class="btn btn--primary btn--sm" id="savePrices">Save All</button></div>
+      <div class="panel__body" style="overflow-x:auto;padding:0">
+        <table id="invTable">
+          <thead><tr><th>Unit</th><th>Nightly 1G ($)</th><th>Nightly 2G ($)</th><th>BYO Disc.</th><th>1+Wk</th><th>1+Mo</th><th>3+Mo</th><th>Pet Fee</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
   </div>
-</div>
+
+  <!-- ══════════ TAB: OTA CHANNELS ══════════ -->
+  <div class="tab-pane" id="tab-ota">
+    <div class="panel" style="margin-bottom:1.25rem">
+      <div class="panel__hdr">
+        OTA Channel Configuration
+        <div style="display:flex;gap:.5rem">
+          <button type="button" class="btn btn--success btn--sm" id="otaSyncAll">▶ Trigger Live Sync Now</button>
+        </div>
+      </div>
+      <div class="panel__body">
+        <p style="font-size:.8125rem;color:var(--muted);margin-bottom:1.25rem">iCal feed URLs for each room and platform. Changes take effect on next sync.</p>
+        <div class="ota-grid" id="otaGrid"><!-- populated by JS --></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ TAB: BLOCKS ══════════ -->
+  <div class="tab-pane" id="tab-blocks">
+    <div class="panel">
+      <div class="panel__hdr">All Reservations &amp; Manual Blocks</div>
+      <div class="panel__body" style="overflow-x:auto;padding:0">
+        <table id="blocksTable">
+          <thead><tr><th>Room</th><th>Source</th><th>Check-in</th><th>Check-out</th><th>Summary</th><th>UID</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ TAB: SYNC LOGS ══════════ -->
+  <div class="tab-pane" id="tab-logs">
+    <div class="panel">
+      <div class="panel__hdr">iCal Sync Logs <button type="button" class="btn btn--outline btn--sm" id="refreshLogs">Refresh</button></div>
+      <div class="panel__body log-list" id="syncLogs" style="padding:0">
+        <div style="padding:.75rem 1rem;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:grid;grid-template-columns:60px 70px 1fr 60px 60px auto;gap:.6rem;background:var(--bg);border-bottom:1px solid var(--border)">
+          <span>Status</span><span>Platform</span><span>Room / Message</span><span>Found</span><span>New</span><span>Time</span>
+        </div>
+        <div id="logItems"></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /dashView -->
 
 <script>
-(function () {
-  'use strict';
-  var TOKEN_KEY = 'qc_admin_token';
-  var apiBase = '/api';
+(function(){
+'use strict';
+var TOKEN_KEY='qc_admin_token';
+var apiBase='/api';
+function token(){return localStorage.getItem(TOKEN_KEY);}
+function setToken(t){if(t)localStorage.setItem(TOKEN_KEY,t);else localStorage.removeItem(TOKEN_KEY);}
+function api(path,opts){
+  opts=opts||{};
+  var h={'Content-Type':'application/json'};
+  if(token())h.Authorization='Bearer '+token();
+  return fetch(apiBase+path,{method:opts.method||'GET',headers:h,body:opts.body?JSON.stringify(opts.body):undefined})
+    .then(function(r){if(r.status===401){setToken(null);showLogin();throw new Error('Session expired');}return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Request failed');return d;});});
+}
+var loginView=document.getElementById('loginView');
+var dashView=document.getElementById('dashView');
+function showLogin(){loginView.classList.remove('hidden');dashView.classList.add('hidden');}
+function showDash(){loginView.classList.add('hidden');dashView.classList.remove('hidden');}
 
-  function token() { return localStorage.getItem(TOKEN_KEY); }
-  function setToken(t) { if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY); }
-
-  function api(path, opts) {
-    opts = opts || {};
-    var headers = { 'Content-Type': 'application/json' };
-    if (token()) headers.Authorization = 'Bearer ' + token();
-    return fetch(apiBase + path, {
-      method: opts.method || 'GET',
-      headers: headers,
-      body: opts.body ? JSON.stringify(opts.body) : undefined
-    }).then(function (r) {
-      if (r.status === 401) { setToken(null); showLogin(); throw new Error('Session expired'); }
-      return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'Request failed'); return d; });
-    });
-  }
-
-  var loginView = document.getElementById('loginView');
-  var dashView = document.getElementById('dashView');
-
-  function showLogin() { loginView.classList.remove('hidden'); dashView.classList.add('hidden'); }
-  function showDash() { loginView.classList.add('hidden'); dashView.classList.remove('hidden'); }
-
-  document.getElementById('loginForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var errEl = document.getElementById('loginErr');
-    errEl.classList.add('hidden');
-    api('/auth/login', {
-      method: 'POST',
-      body: { phone: document.getElementById('phone').value, password: document.getElementById('password').value }
-    }).then(function (data) {
-      setToken(data.token);
-      document.getElementById('adminPhone').textContent = data.phone;
-      showDash();
-      loadDashboard();
-    }).catch(function (err) {
-      errEl.textContent = err.message;
-      errEl.classList.remove('hidden');
-    });
+/* ── Tabs ── */
+document.querySelectorAll('.tab-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('is-active');});
+    document.querySelectorAll('.tab-pane').forEach(function(p){p.classList.remove('is-active');});
+    btn.classList.add('is-active');
+    var pane=document.getElementById('tab-'+btn.dataset.tab);
+    if(pane)pane.classList.add('is-active');
+    if(btn.dataset.tab==='calendar')renderAdminCalendar();
+    if(btn.dataset.tab==='logs')loadLogs();
+    if(btn.dataset.tab==='blocks')loadBlocks();
+    if(btn.dataset.tab==='ota')loadOtaChannels();
   });
+});
 
-  document.getElementById('logoutBtn').addEventListener('click', function () { setToken(null); showLogin(); });
-  document.getElementById('syncNow').addEventListener('click', function () {
-    api('/admin/sync', { method: 'POST' }).then(loadDashboard);
+/* ── Login ── */
+document.getElementById('loginForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var errEl=document.getElementById('loginErr');
+  errEl.classList.add('hidden');
+  api('/auth/login',{method:'POST',body:{phone:document.getElementById('phone').value,password:document.getElementById('password').value}})
+    .then(function(data){setToken(data.token);document.getElementById('adminPhone').textContent=data.phone;showDash();loadDashboard();})
+    .catch(function(err){errEl.textContent=err.message;errEl.classList.remove('hidden');});
+});
+document.getElementById('logoutBtn').addEventListener('click',function(){setToken(null);showLogin();});
+
+/* ── Dashboard ── */
+function loadDashboard(){
+  api('/admin/dashboard').then(function(data){
+    document.getElementById('mManual').textContent=data.totalManualBlocks||0;
+    document.getElementById('mNights').textContent=data.bookedNights30d||0;
+    document.getElementById('mUnits').textContent=data.activeUnits||3;
+    document.getElementById('mTotal').textContent=data.totalReservations||0;
+    var s=data.sourceStats||{};
+    document.getElementById('srcAirbnb').textContent=s.airbnb||0;
+    document.getElementById('srcBooking').textContent=s.booking||0;
+    document.getElementById('srcAgoda').textContent=s.agoda||0;
+    document.getElementById('srcWebsite').textContent=s.website||0;
+    document.getElementById('srcManual').textContent=s.manual||0;
+    renderInventory(data.inventory||[]);
+    renderRecentTable(data.recentBlocks||[]);
   });
+}
 
-  var inventory = [];
+/* ── Inventory pricing table ── */
+var inventory=[];
+function renderInventory(inv){
+  inventory=inv;
+  var tbody=document.querySelector('#invTable tbody');
+  tbody.innerHTML=inv.map(function(r){
+    return '<tr data-key="'+r.key+'">' +
+      '<td><strong>'+r.name+'</strong><br><small style="color:var(--muted)">'+r.key+'</small></td>'+
+      '<td><input type="number" data-f="nightly_price" value="'+(r.nightly_price||'')+'"></td>'+
+      '<td><input type="number" data-f="nightly_price_2" value="'+(r.nightly_price_2||'')+'"></td>'+
+      '<td><input type="number" data-f="byo_discount" value="'+(r.byo_discount||'')+'"></td>'+
+      '<td><input type="number" data-f="short_weekly" value="'+(r.short_weekly||'')+'"></td>'+
+      '<td><input type="number" data-f="long_weekly" value="'+(r.long_weekly||'')+'"></td>'+
+      '<td><input type="number" data-f="vlong_weekly" value="'+(r.vlong_weekly||'')+'"></td>'+
+      '<td><input type="number" data-f="pet_fee" value="'+(r.pet_fee||'')+'"></td>'+
+    '</tr>';
+  }).join('');
+}
+document.getElementById('savePrices').addEventListener('click',function(){
+  var rows=document.querySelectorAll('#invTable tbody tr');
+  var promises=[];
+  rows.forEach(function(row){
+    var key=row.getAttribute('data-key');
+    var body={};
+    row.querySelectorAll('input[data-f]').forEach(function(inp){body[inp.getAttribute('data-f')]=parseFloat(inp.value)||null;});
+    promises.push(api('/admin/inventory/'+key,{method:'PUT',body:body}));
+  });
+  Promise.all(promises).then(function(){alert('Prices saved.');loadDashboard();});
+});
 
-  function loadDashboard() {
-    api('/admin/dashboard').then(function (data) {
-      document.getElementById('mBlocks').textContent = data.totalBlocks;
-      document.getElementById('mNights').textContent = data.bookedNights30d;
-      inventory = data.inventory;
-      renderInventory();
-      renderBlocks(data.recentBlocks);
-      renderLogs(data.syncLogs);
-    });
+/* ── Recent reservations table ── */
+function srcBadge(s){return'<span class="src-badge src-'+(s||'manual')+'">'+(s||'manual')+'</span>';}
+function renderRecentTable(blocks){
+  var tbody=document.querySelector('#recentTable tbody');
+  if(!blocks.length){tbody.innerHTML='<tr><td colspan="6" style="color:var(--muted);text-align:center;padding:1rem">No reservations yet.</td></tr>';return;}
+  tbody.innerHTML=blocks.map(function(b){
+    return '<tr>'+
+      '<td>'+b.inventory_key+'</td>'+
+      '<td>'+srcBadge(b.source)+'</td>'+
+      '<td>'+b.start_date+'</td>'+
+      '<td>'+b.end_date+'</td>'+
+      '<td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(b.summary||'—')+'</td>'+
+      '<td>'+(b.source==='manual'?'<button class="btn btn--danger btn--sm" data-del-block="'+b.id+'">✕</button>':'—')+'</td>'+
+    '</tr>';
+  }).join('');
+  tbody.querySelectorAll('[data-del-block]').forEach(function(btn){
+    btn.addEventListener('click',function(){if(!confirm('Remove this block?'))return;api('/admin/blocks/'+btn.getAttribute('data-del-block'),{method:'DELETE'}).then(loadDashboard);});
+  });
+}
+
+/* ── Admin Calendar ── */
+var adminCalYear=new Date().getFullYear(),adminCalMonth=new Date().getMonth();
+var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var adminCalDays=[];
+function loadAdminCalendar(){
+  var room=document.getElementById('adminCalRoomSel').value;
+  api('/calendar?room='+encodeURIComponent(room)+'&year='+adminCalYear+'&month='+adminCalMonth)
+    .then(function(data){adminCalDays=data.days||[];renderAdminCal();})
+    .catch(function(){adminCalDays=[];renderAdminCal();});
+}
+function renderAdminCalendar(){loadAdminCalendar();}
+function renderAdminCal(){
+  var label=MONTHS[adminCalMonth]+' '+adminCalYear;
+  document.getElementById('calMonthLabel').textContent=label;
+  document.getElementById('calMonthNav').textContent=label;
+  var first=new Date(adminCalYear,adminCalMonth,1).getDay();
+  var dim=new Date(adminCalYear,adminCalMonth+1,0).getDate();
+  var today=new Date();
+  var html='';
+  for(var e=0;e<first;e++)html+='<div class="cal-day is-empty"></div>';
+  for(var d=1;d<=dim;d++){
+    var ds=adminCalYear+'-'+String(adminCalMonth+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    var st=adminCalDays.find(function(x){return x.date===ds;})||{available:true,source:null};
+    var cls='cal-day';
+    var tip='';
+    var isPast=new Date(adminCalYear,adminCalMonth,d)<new Date(today.getFullYear(),today.getMonth(),today.getDate());
+    if(isPast)cls+=' is-past';
+    if(d===today.getDate()&&adminCalMonth===today.getMonth()&&adminCalYear===today.getFullYear())cls+=' is-today';
+    if(!st.available&&st.source){
+      cls+=' src-'+st.source;
+      var roomSel=document.getElementById('adminCalRoomSel');
+      var roomName=roomSel.options[roomSel.selectedIndex].text;
+      tip='<span class="cal-tip">'+roomName+'<br>'+capitalise(st.source)+'<br>'+ds+'</span>';
+    }
+    html+='<div class="'+cls+'" role="gridcell" aria-label="'+MONTHS[adminCalMonth]+' '+d+'">'+d+tip+'</div>';
   }
+  document.getElementById('adminCalDays').innerHTML=html;
+}
+function capitalise(s){return s?s.charAt(0).toUpperCase()+s.slice(1):'';}
+document.getElementById('calPrev').addEventListener('click',function(){adminCalMonth--;if(adminCalMonth<0){adminCalMonth=11;adminCalYear--;}loadAdminCalendar();});
+document.getElementById('calNext').addEventListener('click',function(){adminCalMonth++;if(adminCalMonth>11){adminCalMonth=0;adminCalYear++;}loadAdminCalendar();});
+document.getElementById('adminCalRoomSel').addEventListener('change',loadAdminCalendar);
 
-  function renderInventory() {
-    var tbody = document.querySelector('#invTable tbody');
-    tbody.innerHTML = inventory.map(function (inv) {
-      return '<tr data-key="' + inv.key + '">' +
-        '<td><strong>' + inv.name + '</strong><br><small style="color:var(--muted)">' + inv.key + '</small></td>' +
-        '<td><input type="number" data-f="nightly_price" value="' + inv.nightly_price + '" style="width:80px;padding:.35rem"></td>' +
-        '<td><input type="number" data-f="byo_discount" value="' + inv.byo_discount + '" style="width:70px;padding:.35rem"></td>' +
-        '<td><input type="number" data-f="short_weekly" value="' + inv.short_weekly + '" style="width:80px;padding:.35rem"></td>' +
-        '<td><input type="number" data-f="long_weekly" value="' + inv.long_weekly + '" style="width:80px;padding:.35rem"></td>' +
-        '<td><input type="number" data-f="vlong_weekly" value="' + inv.vlong_weekly + '" style="width:80px;padding:.35rem"></td>' +
+/* ── Manual block form ── */
+document.getElementById('addBlock').addEventListener('click',function(){
+  var s=document.getElementById('blockStart').value;
+  var e=document.getElementById('blockEnd').value;
+  if(!s||!e){alert('Start and end dates required.');return;}
+  api('/admin/blocks',{method:'POST',body:{inventory_key:document.getElementById('blockUnit').value,start_date:s,end_date:e,summary:document.getElementById('blockNote').value||'Manual block'}})
+    .then(function(){document.getElementById('blockStart').value='';document.getElementById('blockEnd').value='';document.getElementById('blockNote').value='';loadAdminCalendar();loadDashboard();});
+});
+
+/* ── Blocks tab ── */
+function loadBlocks(){
+  api('/admin/dashboard').then(function(data){
+    var tbody=document.querySelector('#blocksTable tbody');
+    var blocks=data.recentBlocks||[];
+    if(!blocks.length){tbody.innerHTML='<tr><td colspan="7" style="color:var(--muted);text-align:center;padding:1rem">No reservations yet.</td></tr>';return;}
+    tbody.innerHTML=blocks.map(function(b){
+      return '<tr>'+
+        '<td>'+b.inventory_key+'</td>'+
+        '<td>'+srcBadge(b.source)+'</td>'+
+        '<td>'+b.start_date+'</td>'+
+        '<td>'+b.end_date+'</td>'+
+        '<td>'+(b.summary||'—')+'</td>'+
+        '<td style="font-family:monospace;font-size:.7rem;max-width:120px;overflow:hidden;text-overflow:ellipsis">'+(b.reservation_uid||'—')+'</td>'+
+        '<td>'+(b.source==='manual'?'<button class="btn btn--danger btn--sm" data-del-block="'+b.id+'">✕</button>':'—')+'</td>'+
       '</tr>';
     }).join('');
-  }
-
-  document.getElementById('savePrices').addEventListener('click', function () {
-    var rows = document.querySelectorAll('#invTable tbody tr');
-    var promises = [];
-    rows.forEach(function (row) {
-      var key = row.getAttribute('data-key');
-      var body = {};
-      row.querySelectorAll('input[data-f]').forEach(function (inp) {
-        body[inp.getAttribute('data-f')] = parseFloat(inp.value);
-      });
-      promises.push(api('/admin/inventory/' + key, { method: 'PUT', body: body }));
-    });
-    Promise.all(promises).then(function () { alert('Prices saved.'); loadDashboard(); });
-  });
-
-  document.getElementById('addBlock').addEventListener('click', function () {
-    var start = document.getElementById('blockStart').value;
-    var end = document.getElementById('blockEnd').value;
-    if (!start || !end) { alert('Start and end dates required.'); return; }
-    api('/admin/blocks', {
-      method: 'POST',
-      body: {
-        inventory_key: document.getElementById('blockUnit').value,
-        start_date: start,
-        end_date: end,
-        summary: document.getElementById('blockNote').value || 'Manual block'
-      }
-    }).then(function () {
-      document.getElementById('blockStart').value = '';
-      document.getElementById('blockEnd').value = '';
-      document.getElementById('blockNote').value = '';
-      loadDashboard();
+    tbody.querySelectorAll('[data-del-block]').forEach(function(btn){
+      btn.addEventListener('click',function(){if(!confirm('Remove?'))return;api('/admin/blocks/'+btn.getAttribute('data-del-block'),{method:'DELETE'}).then(loadBlocks);});
     });
   });
+}
 
-  function renderBlocks(blocks) {
-    var tbody = document.querySelector('#blocksTable tbody');
-    if (!blocks.length) { tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted)">No blocks yet.</td></tr>'; return; }
-    tbody.innerHTML = blocks.map(function (b) {
-      return '<tr><td>' + b.inventory_key + '</td><td>' + b.start_date + ' → ' + b.end_date + '</td>' +
-        '<td>' + b.source + '</td><td>' + (b.summary || '—') + '</td>' +
-        '<td>' + (b.source === 'manual' ? '<button class="btn btn--danger btn--sm" data-del="' + b.id + '">Remove</button>' : '—') + '</td></tr>';
+/* ── Sync logs tab ── */
+function loadLogs(){
+  api('/admin/sync-logs').then(function(data){
+    var el=document.getElementById('logItems');
+    var logs=data.logs||[];
+    if(!logs.length){el.innerHTML='<p style="padding:1rem;color:var(--muted);font-size:.875rem">No sync logs yet.</p>';return;}
+    el.innerHTML=logs.map(function(l){
+      return '<div class="log-item">'+
+        '<span class="'+(l.status==='success'?'log-ok':'log-err')+'">'+l.status+'</span>'+
+        '<span>'+srcBadge(l.platform||'')+'</span>'+
+        '<span>'+(l.room_id||l.inventory_key||'')+(l.message?' — '+l.message:'')+'</span>'+
+        '<span>'+(l.events_found||0)+'</span>'+
+        '<span>'+(l.events_imported||0)+'</span>'+
+        '<span style="color:var(--muted);white-space:nowrap;font-size:.72rem">'+(l.created_at||'').slice(0,16).replace('T',' ')+'</span>'+
+      '</div>';
     }).join('');
-    tbody.querySelectorAll('[data-del]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        if (!confirm('Remove this block?')) return;
-        api('/admin/blocks/' + btn.getAttribute('data-del'), { method: 'DELETE' }).then(loadDashboard);
+  });
+}
+
+/* ── Sync now button ── */
+document.getElementById('syncNow').addEventListener('click',function(){
+  var btn=document.getElementById('syncNow');
+  btn.textContent='Syncing…';btn.disabled=true;
+  api('/admin/sync',{method:'POST'}).then(function(data){
+    btn.textContent='⟳ Sync All Now';btn.disabled=false;
+    alert('Sync complete — '+data.synced+' feeds processed.');
+    loadDashboard();
+    if(document.getElementById('tab-logs').classList.contains('is-active'))loadLogs();
+  }).catch(function(err){btn.textContent='⟳ Sync All Now';btn.disabled=false;alert('Sync error: '+err.message);});
+});
+
+/* ── OTA Channels tab ── */
+var otaChannelData=[];
+function loadOtaChannels(){
+  api('/admin/ota-channels').then(function(data){
+    otaChannelData=data.channels||[];
+    var grid=document.getElementById('otaGrid');
+    grid.innerHTML=otaChannelData.map(function(ch){
+      var feeds=ch.feeds||{};
+      var ls=ch.lastSync||{};
+      function syncInfo(p){var s=ls[p];return s?'<span style="font-size:.68rem;color:'+(s.status==='success'?'#2e7d32':'#c53030')+'">'+(s.status==='success'?'✓':'✗')+' '+s.time.slice(0,16).replace('T',' ')+' ('+s.found+' events)</span>':'<span style="font-size:.68rem;color:var(--muted)">Never synced</span>';}
+      return '<div class="ota-card" data-room="'+ch.room_id+'">'+
+        '<div class="ota-card__title">'+
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" stroke="currentColor" stroke-width="1.5"/></svg>'+
+          ch.name+
+        '</div>'+
+        '<div class="ota-field"><label><span class="src-badge src-airbnb" style="font-size:.6rem">Airbnb</span></label>'+
+          '<input type="url" data-platform="airbnb" value="'+(feeds.airbnb||'')+'" placeholder="https://airbnb.com/…ics">'+
+          syncInfo('airbnb')+
+        '</div>'+
+        '<div class="ota-field"><label><span class="src-badge src-booking" style="font-size:.6rem">Booking.com</span></label>'+
+          '<input type="url" data-platform="booking" value="'+(feeds.booking||'')+'" placeholder="https://ical.booking.com/…">'+
+          syncInfo('booking')+
+        '</div>'+
+        '<div class="ota-field"><label><span class="src-badge src-agoda" style="font-size:.6rem">Agoda</span></label>'+
+          '<input type="url" data-platform="agoda" value="'+(feeds.agoda||'')+'" placeholder="https://ycs.agoda.com/…">'+
+          syncInfo('agoda')+
+        '</div>'+
+        '<div class="ota-actions">'+
+          '<button class="btn btn--primary btn--sm ota-save-btn">Save Config</button>'+
+          '<button class="btn btn--outline btn--sm ota-verify-btn">Verify Feeds</button>'+
+        '</div>'+
+        '<div class="ota-status" id="ota-status-'+ch.room_id+'"></div>'+
+      '</div>';
+    }).join('');
+
+    /* Save config */
+    grid.querySelectorAll('.ota-save-btn').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        var card=btn.closest('.ota-card');
+        var roomId=card.getAttribute('data-room');
+        var body={};
+        card.querySelectorAll('input[data-platform]').forEach(function(inp){body[inp.getAttribute('data-platform')]=inp.value.trim()||undefined;});
+        api('/admin/ota-channels/'+roomId,{method:'PUT',body:body}).then(function(){
+          var st=document.getElementById('ota-status-'+roomId);
+          st.className='ota-status ok';st.textContent='✓ Configuration saved.';
+        }).catch(function(err){
+          var st=document.getElementById('ota-status-'+roomId);
+          st.className='ota-status err';st.textContent='✗ '+err.message;
+        });
       });
     });
-  }
 
-  function renderLogs(logs) {
-    var el = document.getElementById('syncLogs');
-    if (!logs.length) { el.innerHTML = '<p style="color:var(--muted)">No sync logs yet.</p>'; return; }
-    el.innerHTML = logs.map(function (l) {
-      return '<div class="log-item"><span class="' + (l.status === 'success' ? 'status-ok' : 'status-err') + '">' + l.status + '</span>' +
-        '<span>' + (l.inventory_key || 'all') + ' — ' + (l.message || '') + '</span>' +
-        '<span style="color:var(--muted);white-space:nowrap">' + l.created_at + '</span></div>';
-    }).join('');
-  }
+    /* Verify feeds */
+    grid.querySelectorAll('.ota-verify-btn').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        var card=btn.closest('.ota-card');
+        var roomId=card.getAttribute('data-room');
+        var st=document.getElementById('ota-status-'+roomId);
+        st.className='ota-status';st.textContent='Verifying…';st.style.display='block';
+        var inputs=card.querySelectorAll('input[data-platform]');
+        var jobs=[];
+        inputs.forEach(function(inp){
+          var url=inp.value.trim();
+          if(url)jobs.push(api('/admin/ota-channels/verify',{method:'POST',body:{url:url,room_id:roomId,platform:inp.getAttribute('data-platform')}}).then(function(r){return r;}));
+        });
+        Promise.all(jobs).then(function(results){
+          var lines=results.map(function(r){return(r.ok?'✓ ':'✗ ')+r.platform+': '+(r.ok?r.events_found+' events':'FAILED — '+r.error);});
+          var allOk=results.every(function(r){return r.ok;});
+          st.className='ota-status '+(allOk?'ok':'err');
+          st.textContent=lines.join(' | ');
+        });
+      });
+    });
+  });
+}
 
-  if (token()) {
-    api('/auth/me').then(function (data) {
-      document.getElementById('adminPhone').textContent = data.phone;
-      showDash();
-      loadDashboard();
-    }).catch(showLogin);
-  } else {
-    showLogin();
-  }
+/* OTA sync all button */
+document.getElementById('otaSyncAll').addEventListener('click',function(){
+  var btn=document.getElementById('otaSyncAll');
+  btn.textContent='Syncing…';btn.disabled=true;
+  api('/admin/ota-channels/sync',{method:'POST'}).then(function(data){
+    btn.textContent='▶ Trigger Live Sync Now';btn.disabled=false;
+    loadOtaChannels();
+    alert('Sync complete — '+data.synced+' feeds processed.');
+  }).catch(function(err){btn.textContent='▶ Trigger Live Sync Now';btn.disabled=false;alert('Error: '+err.message);});
+});
+
+/* ── Boot ── */
+if(token()){
+  api('/auth/me').then(function(data){document.getElementById('adminPhone').textContent=data.phone;showDash();loadDashboard();}).catch(showLogin);
+}else{showLogin();}
+
 })();
 </script>
 </body>
